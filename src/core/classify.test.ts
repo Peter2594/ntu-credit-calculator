@@ -351,3 +351,31 @@ describe('MAGI 審查抓到的缺陷', () => {
     expect(classify(course({ name: '微積分（乙）', identifier: 'TA01UG004', grade: 'A' }), calc)).toBe('一般選修')
   })
 })
+
+describe('課名的異體字與全半形', () => {
+  const program = (name: string): Program => ({
+    id: 'p1', kind: '主修', name: '測試', deptPrefix: '999',
+    requirements: {}, requiredMode: 'pick',
+    requiredCourses: [{ code: '', identifier: '', name, credits: 3, scope: '不限本院(系)課程' }],
+  })
+
+  it('法規寫「台」、成績單寫「臺」也對得上', () => {
+    expect(classify(course({ name: '臺灣史一', identifier: '103 20100', grade: 'A' }), program('台灣史一')))
+      .toBe('系訂必修')
+  })
+
+  it('「乙（上）」與「乙上」是同一門', () => {
+    expect(classify(course({ name: '生物化學乙上', identifier: 'B01 20100', grade: 'A' }), program('生物化學乙（上）')))
+      .toBe('系訂必修')
+  })
+
+  it('「（一）」「（二）」仍然是不同課', () => {
+    expect(classify(course({ name: '微積分（二）', identifier: '201 10100', grade: 'A' }), program('微積分（一）')))
+      .toBe('一般選修')
+  })
+
+  it('「中國通史（上古）」不會跟「（中古）」混在一起', () => {
+    expect(classify(course({ name: '中國通史（中古）', identifier: '103 20200', grade: 'A' }), program('中國通史（上古）')))
+      .toBe('一般選修')
+  })
+})

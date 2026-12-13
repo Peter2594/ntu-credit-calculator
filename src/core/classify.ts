@@ -60,7 +60,18 @@ const squash = (s?: string) => (s ?? '').replace(/\s+/g, '').toUpperCase()
  * 微積分（甲）／（乙）、普通物理（上）／（下）），一律砍掉會把不同課合成一門。
  */
 const COURSE_NAME_TAG = /[（(](?:教|師培)[）)]$/
-const normalizeName = (name: string) => name.replace(/\s+/g, '').replace(COURSE_NAME_TAG, '')
+/**
+ * 異體字與全半形：法規常寫「台灣史一」，成績單與課程網寫「臺灣史一」；
+ * 「生物化學乙（上）」與「生物化學乙上」也是同一門。不統一就永遠對不上。
+ */
+const normalizeVariants = (name: string) =>
+  name
+    .replace(/台/g, '臺')
+    .replace(/[（(]([上下一二三四五六七八九十甲乙丙ⅠⅡⅢⅣ])[）)]/g, '$1')
+    .replace(/[Ａ-Ｚａ-ｚ０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+
+const normalizeName = (name: string) =>
+  normalizeVariants(name.replace(/\s+/g, '').replace(COURSE_NAME_TAG, ''))
 
 /** 這門課是否滿足某一門系訂必修。認可範圍不限本系時，他系開的同名課也算。 */
 export function matchesRequired(course: ParsedCourse, r: RequiredCourse): boolean {
