@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { requiredKey, requiredProgress, type RequiredItem } from '../../core/courses'
-import type { Course, Program } from '../../core/types'
+import type { Course, Program, RequiredCourse } from '../../core/types'
 import type { Actions } from '../App'
-import { isPlanned } from '../constants'
+import { isPlanned, newId } from '../constants'
 import { Info } from './Progress'
 
 const STATUS_LABEL: Record<RequiredItem['status'], string> = {
@@ -24,12 +24,39 @@ type Props = {
   pickGap?: number
   /** 學分學程還沒達標的模組 */
   unmetGroups?: string[]
+  /** 已經在試算草稿裡的課（課名|識別碼），用來標示按過的按鈕 */
+  inTrial?: Set<string>
 }
 
 /** 系訂必修逐門對照，讓學生直接看到還差哪幾門，並能標記抵免或免修。 */
-export function RequiredList({ program, courses, actions, pickGap, unmetGroups = [] }: Props) {
+export function RequiredList({ program, courses, actions, pickGap, unmetGroups = [], inTrial }: Props) {
   const [editing, setEditing] = useState<string | null>(null)
   const [expanded, setExpanded] = useState<Set<string>>(new Set())
+
+  /** 還沒修的必修一鍵丟進試算：課名、學分、分類都從清單帶，不用重打。 */
+  const trialKey = (r: RequiredCourse) => `${r.name}|${r.identifier ?? ''}`
+  const TrialButton = ({ required }: { required: RequiredCourse }) => {
+    const added = inTrial?.has(trialKey(required))
+    return (
+      <button
+        className="btn ghost small"
+        disabled={added}
+        title={added ? '已經在試算裡' : '加到試算，看修完之後離畢業還差多少'}
+        onClick={() => actions.addToTrial([{
+          id: newId(),
+          name: required.name,
+          credits: required.credits,
+          semester: '',
+          ...(required.identifier ? { identifier: required.identifier } : {}),
+          ...(required.code ? { code: required.code } : {}),
+          assignments: [{ programId: program.id, category: '系訂必修' }],
+          overridden: true,
+        }])}
+      >
+        {added ? '已加入' : '加入試算'}
+      </button>
+    )
+  }
   if (!program.requiredCourses?.length) {
     return program.requiredNote ? (
       <div className="required-list">
@@ -88,7 +115,9 @@ export function RequiredList({ program, courses, actions, pickGap, unmetGroups =
                     </span>
                     <span className="req-name">{i.required.name}</span>
                     <span className="muted req-credits">{i.course?.credits ?? i.required.credits} 學分</span>
-                    <span className="req-action" />
+                    <span className="req-action">
+                      {i.status === 'missing' && <TrialButton required={i.required} />}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -135,6 +164,7 @@ export function RequiredList({ program, courses, actions, pickGap, unmetGroups =
         </span>
         <span className="muted req-credits">{i.required.credits} 學分</span>
         <span className="req-action">
+          {i.status === 'missing' && <TrialButton required={i.required} />}
           {waiver ? (
             <button className="btn ghost small" onClick={() => actions.unwaive(program.id, key)}>取消</button>
           ) : i.status !== 'done' && editing !== key ? (

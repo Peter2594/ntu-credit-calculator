@@ -40,10 +40,15 @@ export type Actions = {
   clearAll(): void
   waive(programId: string, required: RequiredCourse, courseId?: string): void
   unwaive(programId: string, key: string): void
+  /** 把還沒修的必修直接丟進試算，不必重打課名學分 */
+  addToTrial(courses: Course[]): void
 }
 
 export function App() {
   const { state, setState, saveFailed } = useAppState()
+  // 試算草稿只活在記憶體，不寫入存檔；放在這一層是為了讓進度頁的必修清單也能加入
+  const [trial, setTrial] = useState<Course[]>([])
+  const trialKeys = new Set(trial.map((c) => `${c.name}|${c.identifier ?? ''}`))
   const [tab, setTab] = useState<Tab>(state.programs.length === 0 ? 'programs' : 'dashboard')
 
   // 已選的學分學程換成最新的課程清單與門檻
@@ -144,6 +149,11 @@ export function App() {
         const { program, courses } = waiveRequired(target, s.courses, required, courseId)
         return { programs: s.programs.map((p) => (p.id === programId ? program : p)), courses }
       }),
+    addToTrial: (added) =>
+      setTrial((t) => {
+        const seen = new Set(t.map((c) => `${c.name}|${c.identifier ?? ''}`))
+        return [...t, ...added.filter((c) => !seen.has(`${c.name}|${c.identifier ?? ''}`))]
+      }),
     unwaive: (programId, key) =>
       setState((s) => ({
         ...s,
@@ -172,6 +182,7 @@ export function App() {
               onClick={() => setTab(t.id)}
             >
               {t.label}
+              {t.id === 'trial' && trial.length > 0 && <span className="tab-badge">{trial.length}</span>}
             </button>
           ))}
         </nav>
@@ -183,10 +194,12 @@ export function App() {
             瀏覽器不允許儲存資料（可能是私密瀏覽），關掉分頁後內容會消失。
           </p>
         )}
-        {tab === 'dashboard' && <Dashboard state={state} actions={actions} goTo={setTab} />}
+        {tab === 'dashboard' && (
+          <Dashboard state={state} actions={actions} goTo={setTab} inTrial={trialKeys} />
+        )}
         {tab === 'courses' && <CoursesView state={state} actions={actions} goTo={setTab} />}
         {tab === 'schedule' && <ScheduleView state={state} actions={actions} />}
-        {tab === 'trial' && <TrialView state={state} actions={actions} />}
+        {tab === 'trial' && <TrialView state={state} actions={actions} trial={trial} setTrial={setTrial} />}
         {tab === 'programs' && <ProgramSetup state={state} actions={actions} goTo={setTab} />}
       </main>
 

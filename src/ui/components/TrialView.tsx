@@ -2,21 +2,27 @@ import { useState, type FormEvent } from 'react'
 import { evaluateAll } from '../../core/engine'
 import { reclassifyAll, setCategory } from '../../core/courses'
 import type { AppState } from '../../core/storage'
-import { CATEGORIES, type Category, type Course } from '../../core/types'
+import type { Evaluation } from '../../core/engine'
+import { CATEGORIES, isMainDegree, type Category, type Course, type Program } from '../../core/types'
 import type { Actions } from '../App'
 import { SEMESTER_PATTERN, categoryLabel, newId } from '../constants'
 import { ProgramProgress } from './Progress'
 import { CategoryField, withChoice, type CategoryChoice } from './CategoryField'
 
-type Props = { state: AppState; actions: Actions }
+type Props = {
+  state: AppState
+  actions: Actions
+  /** 試算草稿放在 App，進度頁的必修清單才加得進來 */
+  trial: Course[]
+  setTrial: (update: (t: Course[]) => Course[]) => void
+}
 
 /**
  * 試算課程只活在這個畫面的記憶體裡，不寫入存檔 ——
  * 使用者「如果修這幾門會怎樣」的假設，不該污染真正的課程清單。
  */
-export function TrialView({ state, actions }: Props) {
+export function TrialView({ state, actions, trial, setTrial }: Props) {
   const { programs, courses } = state
-  const [trial, setTrial] = useState<Course[]>([])
   const [name, setName] = useState('')
   const [credits, setCredits] = useState('3')
   const [identifier, setIdentifier] = useState('')
@@ -55,7 +61,7 @@ export function TrialView({ state, actions }: Props) {
   const moveToSchedule = () => {
     if (!SEMESTER_PATTERN.test(semester)) return
     actions.addCourses(classified.map((c) => ({ ...c, semester })))
-    setTrial([])
+    setTrial(() => [])
   }
 
   return (
@@ -63,6 +69,8 @@ export function TrialView({ state, actions }: Props) {
       <div className="section-head">
         <h1>試算</h1>
       </div>
+
+      {classified.length > 0 && <TrialSummary programs={programs} baseline={baseline} after={after} />}
 
       <form className="card stack-sm" onSubmit={add}>
         <div className="grid-4">
@@ -112,7 +120,7 @@ export function TrialView({ state, actions }: Props) {
                   ))}
                   <button
                     className="btn ghost small danger-text"
-                    onClick={() => setTrial(classified.filter((x) => x.id !== c.id))}
+                    onClick={() => setTrial(() => classified.filter((x) => x.id !== c.id))}
                   >
                     移除
                   </button>
@@ -134,7 +142,7 @@ export function TrialView({ state, actions }: Props) {
             <button className="btn" disabled={!SEMESTER_PATTERN.test(semester)} onClick={moveToSchedule}>
               全部加入課表
             </button>
-            <button className="btn ghost" onClick={() => setTrial([])}>清空試算</button>
+            <button className="btn ghost" onClick={() => setTrial(() => [])}>清空試算</button>
           </div>
         </div>
       )}
@@ -153,5 +161,38 @@ export function TrialView({ state, actions }: Props) {
         </article>
       ))}
     </section>
+  )
+}
+
+/**
+ * 一句話回答「修完這些離畢業還差多少」。只看畢業學位（主修或院學士），
+ * 其他學程的細節在下面各自的卡片裡。
+ */
+function TrialSummary({ programs, baseline, after }: {
+  programs: Program[]
+  baseline: Map<string, Evaluation>
+  after: Map<string, Evaluation>
+}) {
+  const main = programs.find(isMainDegree)
+  if (!main) return null
+  const before = baseline.get(main.id)
+  const now = after.get(main.id)
+  if (!before || !now) return null
+
+  const total = main.requirements.total
+  const gained = now.totalCounted - before.totalCounted
+  const majorGap = now.gaps.major
+
+  return (
+    <div className="notice ok-bg trial-summary">
+      修完這些之後，<strong>{main.name || main.kind}</strong>
+      {total === undefined
+        ? <>可計入 <strong>{now.totalCounted}</strong> 學分</>
+        : <>會是 <strong>{now.totalCounted}</strong> / {total} 學分</>}
+      {gained > 0 && <>（+{gained}）</>}
+      {total !== undefined && now.gaps.total > 0 && <>，還差 {now.gaps.total} 學分</>}
+      {majorGap > 0 && <>，系訂必修還差 {majorGap} 學分</>}
+      {total !== undefined && now.gaps.total === 0 && majorGap === 0 && <>，學分與必修都夠了</>}
+    </div>
   )
 }

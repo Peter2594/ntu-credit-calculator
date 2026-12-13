@@ -9,9 +9,15 @@ import { ProgramProgress } from './Progress'
 import { RequiredList } from './RequiredList'
 import { GpaCard } from './GpaCard'
 
-type Props = { state: AppState; actions: Actions; goTo(tab: Tab): void }
+type Props = {
+  state: AppState
+  actions: Actions
+  goTo(tab: Tab): void
+  /** 已經在試算草稿裡的課（課名|識別碼） */
+  inTrial: Set<string>
+}
 
-export function Dashboard({ state, actions, goTo }: Props) {
+export function Dashboard({ state, actions, goTo, inTrial }: Props) {
   const { programs, courses } = state
   const plannedCount = courses.filter(isPlanned).length
   const [includePlanned, setIncludePlanned] = useState(false)
@@ -90,7 +96,10 @@ export function Dashboard({ state, actions, goTo }: Props) {
               </button>
             )}
             <ProgramProgress program={p} result={results.get(p.id)!} courses={counted} />
-            <RequiredList program={p} courses={courses} actions={actions} pickGap={results.get(p.id)?.gaps.total} unmetGroups={results.get(p.id)?.gaps.groups} />
+            <RequiredList
+              program={p} courses={courses} actions={actions} inTrial={inTrial}
+              pickGap={results.get(p.id)?.gaps.total} unmetGroups={results.get(p.id)?.gaps.groups}
+            />
           </article>
         )
       })}
