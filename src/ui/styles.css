@@ -414,3 +414,13 @@ fieldset { border: 0; margin: 0; padding: 0; }
   .hero-value strong { font-size: 2.4rem; }
   .tile-value strong { font-size: 1.5rem; }
 }
+
+/* 匯入時沒讀出來的列：原文照列，方便使用者比對與回報 */
+.skipped-rows {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: .25rem;
+  font-size: .85em;
+  overflow-wrap: anywhere;
+}

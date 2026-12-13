@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { parseTranscript, parseGradeRows } from './parser.js'
+import { parseTranscript, parseTranscriptRows, parseGradeRows } from './parser.js'
 import { SYNTHETIC_TRANSCRIPT } from './fixtures/transcript.js'
 
 describe('parseTranscript', () => {
@@ -229,5 +229,45 @@ describe('parseTranscript：溝通表達課程、暑修、臺大系統跨校課�
   it('課號不會被誤認成識別碼', () => {
     const text = ['113-1', 'SPORT1001', 'H01 12400', '1', '健康體適能', '通過', '❮'].join('\n')
     expect(pick(text)).toMatchObject({ code: 'SPORT1001', identifier: 'H01 12400' })
+  })
+})
+
+describe('parseTranscriptRows：回報沒讀到的列', () => {
+  const row = (...fields: string[]) => fields.join('\n') + '\n❮'
+  const good = row('113-1', 'IM1003', '705 10300', '01', '3', '資料庫管理', 'A')
+
+  it('全部讀到時沒有缺口', () => {
+    const out = parseTranscriptRows(good + '\n' + row('113-1', 'Econ1007', '303 10200', '01', '3', '經濟學原理', 'A-'))
+    expect(out.courses).toHaveLength(2)
+    expect(out.skipped).toEqual([])
+  })
+
+  it('識別碼認不出來的列會被列出來', () => {
+    // 識別碼只有四碼，不符合任何格式，整列會被略過
+    const broken = row('113-1', 'XX1234', '70 1030', '01', '3', '怪怪的課', 'A')
+    const out = parseTranscriptRows(good + '\n' + broken)
+    expect(out.courses).toHaveLength(1)
+    expect(out.skipped).toHaveLength(1)
+    expect(out.skipped[0]).toContain('怪怪的課')
+  })
+
+  it('找不到成績的列會被列出來', () => {
+    const noGrade = row('113-1', 'IM2008', '705 20800', '01', '3', '沒有成績的課', '通過')
+    const out = parseTranscriptRows(good + '\n' + noGrade)
+    expect(out.courses).toHaveLength(2)
+    expect(out.skipped).toEqual([])
+  })
+
+  it('表頭與統計列不會被誤報', () => {
+    const header = ['學年期', '課號', '課程識別碼', '班次', '學分', '課程名稱', '成績', '❮'].join('\n')
+    const summary = ['113-1', '修習學分', '18', '平均', '3.95', '❮'].join('\n')
+    const out = parseTranscriptRows(header + '\n' + good + '\n' + summary)
+    expect(out.courses).toHaveLength(1)
+    expect(out.skipped).toEqual([])
+  })
+
+  it('沒有列分隔符號時不判斷，避免誤報', () => {
+    const out = parseTranscriptRows('113-1 IM1003 705 10300 01 3 資料庫管理 A')
+    expect(out.skipped).toEqual([])
   })
 })

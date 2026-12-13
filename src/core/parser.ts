@@ -67,16 +67,53 @@ export function normalizeSpaces(raw: string): string {
 }
 
 export function parseTranscript(raw: string): ParsedCourse[] {
+  return parseTranscriptRows(raw).courses
+}
+
+/** 解析結果；skipped 是看起來是課、卻沒被讀出來的列。 */
+export type ParseResult = { courses: ParsedCourse[]; skipped: string[] }
+
+/**
+ * 同 parseTranscript，另外回報被略過的列。
+ *
+ * 解析失敗是靜默的：識別碼格式沒認到、或找不到學分與成績時，整列就消失，
+ * 使用者只會看到一個偏低的學分數，不會知道少了什麼。所以把沒讀到的列列出來。
+ */
+export function parseTranscriptRows(raw: string): ParseResult {
   const text = normalizeSpaces(raw)
 
-  const fields = text
+  const fields = splitFields(text)
+  const byField = scan(fields)
+  const byWord = scan(mergeIdentifiers(fields.flatMap((f) => f.split(' '))))
+  const courses = byWord.length > byField.length ? byWord : byField
+
+  return { courses, skipped: skippedRecords(text, courses) }
+}
+
+const splitFields = (text: string) =>
+  text
     .split(/[\n\t❮]/)
     .map((f) => f.trim().replace(FIELD_LABEL, '').replace(/\s+/g, ' '))
     .filter((f) => f.length > 0)
 
-  const byField = scan(fields)
-  const byWord = scan(mergeIdentifiers(fields.flatMap((f) => f.split(' '))))
-  return byWord.length > byField.length ? byWord : byField
+const squash = (s: string) => s.replace(/\s+/g, '')
+
+/**
+ * 成績頁每門課以 ❮ 分隔。帶成績的列卻沒對應到任何解析出來的課，就是被略過的。
+ * 表頭與每學期統計列不含成績等第，所以不會被誤報；整份沒有 ❮ 時（格式不同）不判斷。
+ */
+function skippedRecords(text: string, courses: ParsedCourse[]): string[] {
+  const records = text.split('❮')
+  if (records.length < 2) return []
+  const identifiers = courses.flatMap((c) => (c.identifier ? [squash(c.identifier)] : []))
+
+  return records.flatMap((record) => {
+    const fields = splitFields(record)
+    if (fields.length < 3 || !fields.some((f) => GRADE.test(f))) return []
+    const flat = squash(record)
+    if (identifiers.some((id) => flat.includes(id))) return []
+    return [fields.join(' ')]
+  })
 }
 
 /** 以空格切開後，識別碼「705 10300」會變成兩段，接回去。 */

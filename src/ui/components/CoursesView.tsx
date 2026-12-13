@@ -1,5 +1,5 @@
 import { startTransition, useEffect, useMemo, useState } from 'react'
-import { parseGradeRows, parseTranscript, type GradeRow, type ParsedCourse } from '../../core/parser'
+import { parseGradeRows, parseTranscriptRows, type GradeRow, type ParsedCourse } from '../../core/parser'
 import { halfYearOnly, updateGrades } from '../../core/courses'
 import { deptPrefixOf, deptPrefixesOf, isCommCourse, isCrossSchool, isOwnDeptGenEd } from '../../core/classify'
 import { onlineCourseOf } from '../../core/onlineCourses'
@@ -26,14 +26,16 @@ export function CoursesView({ state, actions, goTo }: Props) {
   const [gradeRows, setGradeRows] = useState<GradeRow[]>([])
   const [gradesUpdated, setGradesUpdated] = useState<number | null>(null)
   const [desktopUnreadable, setDesktopUnreadable] = useState(false)
+  const [skipped, setSkipped] = useState<string[]>([])
   const [limit, setLimit] = useState(FIRST_PAINT)
   useEffect(() => {
     startTransition(() => setLimit(Infinity))
   }, [])
 
   const parse = (text: string) => {
-    const courses = parseTranscript(text)
+    const { courses, skipped: missed } = parseTranscriptRows(text)
     setPreview(courses)
+    setSkipped(missed)
     // 有「課程識別碼」欄位標題表示是電腦版頁面，讀不到課是格式問題，不是手機版
     const desktop = text.includes('課程識別碼')
     setGradeRows(courses.length === 0 && !desktop ? parseGradeRows(text) : [])
@@ -49,6 +51,7 @@ export function CoursesView({ state, actions, goTo }: Props) {
     actions.importCourses(preview)
     setJustImported(preview.length)
     setPreview(null)
+    setSkipped([])
     setRaw('')
     setFilter('dept')
   }
@@ -159,6 +162,7 @@ export function CoursesView({ state, actions, goTo }: Props) {
               <strong>{preview.reduce((s, c) => s + c.credits, 0)}</strong> 學分。
               已經匯入過的課會更新成績，你改過的分類會保留。
             </p>
+            {skipped.length > 0 && <SkippedRows rows={skipped} />}
             <div className="table-wrap">
               <table className="table compact">
                 <thead>
@@ -299,5 +303,46 @@ function CourseItem({ course, state, actions, halfYear }: { course: Course; stat
         </div>
       </div>
     </li>
+  )
+}
+
+/**
+ * 看起來是課、卻沒被讀出來的列。解析失敗本來是靜默的——使用者只會看到偏低的學分數，
+ * 不知道少了什麼——所以直接把原始文字列出來，也方便回報。
+ */
+function SkippedRows({ rows }: { rows: string[] }) {
+  const [open, setOpen] = useState(false)
+  const shown = open ? rows : rows.slice(0, 3)
+
+  return (
+    <div className="notice warn stack-xs">
+      <div>
+        另外有 <strong>{rows.length}</strong> 列看起來是課，但沒讀出來，<strong>不會計入學分</strong>。
+        多半是識別碼格式沒見過，或這一列缺了學分、成績。
+      </div>
+      <ul className="skipped-rows">
+        {shown.map((row, i) => <li key={i} className="mono">{row}</li>)}
+      </ul>
+      <div className="row wrap">
+        {rows.length > 3 && (
+          <button className="btn ghost small" onClick={() => setOpen(!open)}>
+            {open ? '收合' : `顯示其餘 ${rows.length - 3} 列`}
+          </button>
+        )}
+        <a
+          className="btn small"
+          href={`https://github.com/Peter2594/ntu-credit-calculator/issues/new?title=${
+            encodeURIComponent('有課沒被讀到')}&body=${
+            encodeURIComponent(`沒讀出來的列（已確認不含姓名學號）：\n\n${rows.map((r) => `- ${r}`).join('\n')}`)}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          回報這幾列 ↗
+        </a>
+      </div>
+      <div className="muted small">
+        回報會帶上這幾列的原文（學期、課號、課名、成績），不含你的姓名與學號；送出前可以自己看一遍。
+      </div>
+    </div>
   )
 }
