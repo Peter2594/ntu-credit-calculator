@@ -16,10 +16,12 @@ type Plan = {
   listedCredits?: number
   /** 已停止受理申請的學程 */
   closed?: string
-  /** 課架表分得出必修與選修（臺師大）；分不出來時科目只能當一份可選清單 */
+  /** 課架表分得出模組（必修與選修，或各課群）；分不出來時科目只能當一份可選清單 */
   grouped?: boolean
   requiredCredits?: number
   electiveCredits?: number
+  /** 整份都是選修、但分課群各有門檻的系（國文系），課群就是模組 */
+  groups?: { name: string; minCredits: number }[]
   courses: { name: string; credits: number; group?: string }[]
 }
 
@@ -65,9 +67,14 @@ function toRequired(c: { name: string; credits: number; group?: string }): Requi
   }
 }
 
-/** 課架表分得出必修與選修時，把兩者做成各自有學分門檻的模組，必修才會被當成門檻檢查。 */
+/**
+ * 把課架表的分組做成各自有學分門檻的模組，必修與課群才會被當成門檻檢查，
+ * 學生不會用選修或單一課群湊滿總學分就看到「已達標」。
+ */
 function groupsOf(plan: Plan | undefined): NonNullable<Program['requiredGroups']> | undefined {
   if (!plan?.grouped) return undefined
+  // 整份都是選修、但分課群的系：課群就是模組
+  if (plan.groups?.length) return plan.groups.map((g) => ({ name: g.name, minCredits: g.minCredits }))
   const groups = [
     ...(plan.requiredCredits ? [{ name: '必修', minCredits: plan.requiredCredits }] : []),
     ...(plan.electiveCredits ? [{ name: '選修', minCredits: plan.electiveCredits }] : []),

@@ -5,3 +5,4 @@ fixtures/local/
 scripts/.cache/
 .gstack/
 .claude-flow/
+__pycache__/

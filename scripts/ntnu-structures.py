@@ -67,6 +67,9 @@ ELECTIVE_TOTAL = re.compile(r"選修課程，應修\s*(\d+(?:\.\d+)?)\s*學分")
 # 課名前面有流水號與全英語授課標記，如「4 E 教育研究法」「1   西洋教育史」；
 # 分課群的系編號寫成「1-1   語言學概論」
 TITLE = re.compile(r"^\d+(?:-\d+)*\s+(?:E\s+)?(.+)$")
+# 課表中間的課群標題，如「1 語言知能課群應修4.0學分」「1 核心課程應修14.0學分」。
+# 只收最上層（單一編號）的，巢狀的「1-1 …」併在母群裡，免得重複計算。
+COURSE_GROUP = re.compile(r"^(\d+)\s+(.+?)應修\s*(\d+(?:\.\d+)?)\s*學分")
 # 總計學分數區塊的一列，如「28.0」「視覺設計組 30.0學分」
 TOTAL_ROW = re.compile(r"^(?:(\D+?)\s+)?(\d+(?:\.\d+)?)\s*(?:學分)?$")
 
@@ -98,9 +101,17 @@ def parse(data: bytes) -> dict | None:
     # 第一段是必修（公告必修學分大於 0 時），其餘是選修與分課群。
     courses, seen = [], set()
     section = -1
+    group_order: list[tuple[str, float]] = []
+    current_group = ""
     for i, line in enumerate(lines):
         if line == "科目代碼":
             section += 1
+            continue
+        header = COURSE_GROUP.match(line)
+        if header:
+            current_group = re.sub(r"\s+", "", header.group(2))
+            if current_group not in dict(group_order):
+                group_order.append((current_group, float(header.group(3))))
             continue
         if not CODE.match(line):
             continue
@@ -117,6 +128,7 @@ def parse(data: bytes) -> dict | None:
             "name": name,
             "credits": int(value) if value == int(value) else value,
             "section": max(section, 0),
+            "courseGroup": current_group,
         })
 
     # 「總計學分數」區塊才是真的應修總數：分組的系（如設計系視覺／產品設計組）
@@ -144,15 +156,31 @@ def parse(data: bytes) -> dict | None:
     # 只有第一段的學分正好等於公告的必修學分時，才敢把它標成必修；對不上就不分組
     first = sum(c["credits"] for c in courses if c["section"] == 0)
     grouped = required_credits > 0 and first == required_credits
+    # 公告必修為 0 的系（國文系、公領系）整份都是選修，但課表裡分課群、每群各有學分門檻；
+    # 把課群當成模組，學生才不會用單一課群湊滿總學分就以為達標。
+    elective_credits = float(elective.group(1)) if elective else 0.0
+    by_group = [g for g in group_order if any(c["courseGroup"] == g[0] for c in courses)]
+    group_minimums = sum(m for _, m in by_group)
+    group_mode = (
+        required_credits == 0
+        and len(by_group) > 1
+        and all(c["courseGroup"] for c in courses)
+        and 0 < group_minimums <= elective_credits
+    )
+
     for c in courses:
         if grouped:
             c["group"] = "必修" if c["section"] == 0 else "選修"
+        elif group_mode:
+            c["group"] = c["courseGroup"]
         c.pop("section", None)
+        c.pop("courseGroup", None)
 
     result = {
         "dept": dept,
         "kind": kind,
-        **({"grouped": True} if grouped else {}),
+        **({"grouped": True} if grouped or group_mode else {}),
+        **({"groups": [{"name": n, "minCredits": m} for n, m in by_group]} if group_mode else {}),
         "total": total,
         "requiredCredits": float(required.group(1)) if required else None,
         "electiveCredits": float(elective.group(1)) if elective else None,
