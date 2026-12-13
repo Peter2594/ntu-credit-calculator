@@ -5,6 +5,7 @@ import {
 } from './courses.js'
 import type { RequiredCourse, Course, Program } from './types.js'
 import type { ParsedCourse } from './parser.js'
+import { evaluate } from './engine.js'
 
 const p1: Program = { id: 'p1', kind: '主修', name: '甲系', deptPrefix: '900', requirements: {} }
 const p2: Program = { id: 'p2', kind: '雙主修', name: '乙系', deptPrefix: '666', requirements: {} }
@@ -236,5 +237,90 @@ describe('抵免的 key', () => {
 
   it('有課號時沿用原本的 key，既有的抵免紀錄不會失效', () => {
     expect(requiredKey(item('個體經濟學', 'ECON1002', '303 10200'))).toBe('ECON1002|303 10200')
+  })
+})
+
+describe('重修的課只計一次', () => {
+  const main: Program = {
+    id: 'p1', kind: '主修', name: '資管', deptPrefix: '705',
+    requirements: { total: 128, major: 30, elective: 60, common: 24 },
+  }
+  const take = (over: Partial<ParsedCourse>): ParsedCourse =>
+    ({ name: '微積分一', identifier: '201 10100', credits: 3, semester: '112-1', grade: 'A', ...over })
+
+  const build = (...rows: ParsedCourse[]) => mergeImported([], rows, [main])
+  const categoryOf = (courses: Course[], name: string, semester: string) =>
+    courses.find((c) => c.name === name && c.semester === semester)?.assignments[0]?.category
+
+  it('同一門課修兩次都及格，只算後修的那次', () => {
+    const courses = build(
+      take({ semester: '112-1', grade: 'D' }),
+      take({ semester: '113-1', grade: 'A' }),
+    )
+    expect(categoryOf(courses, '微積分一', '112-1')).toBe('不計入')
+    expect(categoryOf(courses, '微積分一', '113-1')).not.toBe('不計入')
+    expect(evaluate(courses, main).totalCounted).toBe(3)
+  })
+
+  it('先不及格再重修，不及格那次本來就不計，及格那次照算', () => {
+    const courses = build(
+      take({ semester: '112-1', grade: 'F' }),
+      take({ semester: '113-1', grade: 'A' }),
+    )
+    expect(categoryOf(courses, '微積分一', '112-1')).toBe('不計入')
+    expect(categoryOf(courses, '微積分一', '113-1')).not.toBe('不計入')
+    expect(evaluate(courses, main).totalCounted).toBe(3)
+  })
+
+  it('只修一次不受影響', () => {
+    const courses = build(take({ semester: '113-1', grade: 'A' }))
+    expect(evaluate(courses, main).totalCounted).toBe(3)
+  })
+
+  it('可重複修習的課不去重：書報討論、專題研究、體育', () => {
+    const repeatable = [
+      { name: '書報討論', identifier: '705 40100', credits: 1 },
+      { name: '專題研究', identifier: '705 40200', credits: 2 },
+      { name: '專項體育：桌球', identifier: '002 00100', credits: 1 },
+    ]
+    for (const base of repeatable) {
+      const courses = build(
+        take({ ...base, semester: '112-1', grade: 'A' }),
+        take({ ...base, semester: '113-1', grade: 'A' }),
+      )
+      const counted = courses.filter((c) => c.assignments[0]?.category !== '不計入')
+      expect(counted, base.name).toHaveLength(2)
+    }
+  })
+
+  it('課名相同但識別碼不同的是不同課，不去重', () => {
+    const courses = build(
+      take({ name: '統計學', identifier: '705 20100', semester: '112-1' }),
+      take({ name: '統計學', identifier: '303 20100', semester: '113-1' }),
+    )
+    const counted = courses.filter((c) => c.assignments[0]?.category !== '不計入')
+    expect(counted).toHaveLength(2)
+  })
+
+  it('沒有識別碼時不去重，寧可少算重修也不要誤刪不同的課', () => {
+    // 手動加入課表、試算的課沒有識別碼，同名不一定是同一門
+    const courses = build(
+      take({ identifier: undefined, semester: '112-1', grade: 'C' }),
+      take({ identifier: undefined, semester: '113-1', grade: 'A' }),
+    )
+    const counted = courses.filter((c) => c.assignments[0]?.category !== '不計入')
+    expect(counted).toHaveLength(2)
+  })
+
+  it('使用者手動覆寫過的分類不會被重修規則蓋掉', () => {
+    const courses = build(
+      take({ semester: '112-1', grade: 'D' }),
+      take({ semester: '113-1', grade: 'A' }),
+    )
+    const first = courses.find((c) => c.semester === '112-1')!
+    const kept = setCategory(first, main.id, '一般選修')
+    expect(kept.assignments[0]?.category).toBe('一般選修')
+    const again = reclassifyAll(courses.map((c) => (c.id === kept.id ? kept : c)), [main])
+    expect(again.find((c) => c.id === kept.id)?.assignments[0]?.category).toBe('一般選修')
   })
 })

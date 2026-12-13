@@ -162,6 +162,8 @@ export type ClassifyContext = {
   halfYear?: boolean
   /** 線上課程的同名課在校內已經修過，依要點第六點不得採計 */
   duplicateOnline?: boolean
+  /** 同一門課重複修習且都及格，較早的那次不重複計入學分 */
+  repeated?: boolean
 }
 
 export function classify(course: ParsedCourse, program: Program, context: ClassifyContext = {}): Category {
@@ -181,6 +183,8 @@ export function classify(course: ParsedCourse, program: Program, context: Classi
   if (course.grade && FAILED.has(course.grade)) return '不計入'
   const rules = program.creditRules ?? {}
   if (context.halfYear && rules.halfYearCounts === false) return '不計入'
+  // 重修：同一門課只計一次學分，留最後修的那次
+  if (context.repeated) return '不計入'
   // 入學後已修過同名課程者，線上課程不得辦理採計
   if (online && context.duplicateOnline) return '不計入'
   if (isRequiredCourse(course, program)) return '系訂必修'

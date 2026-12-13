@@ -64,6 +64,42 @@ export function mergeImported(
   return reclassifyAll(result, programs)
 }
 
+/**
+ * 可以重複修習、每次都另計學分的課：體育、書報討論、專題研究這類。
+ * 這些課修兩次是正常的，不能當成重修去重，否則會製造新的靜默錯誤。
+ */
+const REPEATABLE = /體育|專項運動|健康體適能|書報討論|專題討論|專題研究|獨立研究|論文研讀|個別指導|導師時間/
+
+/**
+ * 重修比對用的身分：只認識別碼。同名不同系是不同課，而手動加入、沒有識別碼的課
+ * 無從分辨是重修還是兩門剛好同名，寧可不去重也不要誤刪別人的學分。
+ */
+const identityOf = (c: ParsedCourse) =>
+  c.identifier ? c.identifier.replace(/\s+/g, '').toUpperCase() : ''
+
+/**
+ * 重複修習且都及格的較早那幾次。重修在成績單上是兩列（學期不同），
+ * 兩列都計入會讓畢業學分虛胖，而且畫面上看不出異狀。留最後修的那次。
+ * 不及格的那次本來就不計入，不在這裡處理。
+ */
+export function repeatedTakes<T extends ParsedCourse>(courses: T[]): Set<T> {
+  const byIdentity = new Map<string, T[]>()
+  for (const c of courses) {
+    if (!passed(c.grade) || REPEATABLE.test(c.name)) continue
+    const key = identityOf(c)
+    if (!key) continue
+    byIdentity.set(key, [...(byIdentity.get(key) ?? []), c])
+  }
+
+  const result = new Set<T>()
+  for (const takes of byIdentity.values()) {
+    if (takes.length < 2) continue
+    const keep = takes.reduce((a, b) => (b.semester >= a.semester ? b : a))
+    for (const c of takes) if (c !== keep) result.add(c)
+  }
+  return result
+}
+
 /** 線上課程與校內課程同名時（要點第六點不得採計）。停修、不及格的同名課不算修過。 */
 export function duplicateOnline<T extends ParsedCourse>(courses: T[]): Set<T> {
   const takenNames = new Set(courses
@@ -75,7 +111,12 @@ export function duplicateOnline<T extends ParsedCourse>(courses: T[]): Set<T> {
 export function reclassifyAll(courses: Course[], programs: Program[]): Course[] {
   const half = halfYearOnly(courses)
   const duplicate = duplicateOnline(courses)
-  return courses.map((c) => classifyAll(c, programs, { halfYear: half.has(c), duplicateOnline: duplicate.has(c) }))
+  const repeated = repeatedTakes(courses)
+  return courses.map((c) => classifyAll(c, programs, {
+    halfYear: half.has(c),
+    duplicateOnline: duplicate.has(c),
+    repeated: repeated.has(c),
+  }))
 }
 
 /** 使用者手動指定分類。抵免屬系辦裁量，覆寫後自動規則不再改它。 */
@@ -88,6 +129,7 @@ export function resetCategory(course: Course, programs: Program[], all: Course[]
   return classifyAll({ ...course, overridden: false, assignments: [] }, programs, {
     halfYear: halfYearOnly(all).has(course),
     duplicateOnline: duplicateOnline(all).has(course),
+    repeated: repeatedTakes(all).has(course),
   })
 }
 

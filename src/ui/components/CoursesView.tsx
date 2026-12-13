@@ -1,6 +1,6 @@
 import { startTransition, useEffect, useMemo, useState } from 'react'
 import { parseGradeRows, parseTranscriptRows, type GradeRow, type ParsedCourse } from '../../core/parser'
-import { halfYearOnly, updateGrades } from '../../core/courses'
+import { halfYearOnly, repeatedTakes, updateGrades } from '../../core/courses'
 import { deptPrefixOf, deptPrefixesOf, isCommCourse, isCrossSchool, isOwnDeptGenEd } from '../../core/classify'
 import { onlineCourseOf } from '../../core/onlineCourses'
 import { SYNTHETIC_TRANSCRIPT } from '../../core/fixtures/transcript'
@@ -69,6 +69,7 @@ export function CoursesView({ state, actions, goTo }: Props) {
     return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b))
   }, [visible])
   const halfYear = useMemo(() => halfYearOnly(state.courses), [state.courses])
+  const repeated = useMemo(() => repeatedTakes(state.courses), [state.courses])
   const shown = useMemo(() => {
     let budget = limit
     return bySemester.map(([semester, list]): [string, Course[], number] => {
@@ -223,7 +224,10 @@ export function CoursesView({ state, actions, goTo }: Props) {
               </h3>
               <ul className="course-list">
                 {list.map((c) => (
-                  <CourseItem key={c.id} course={c} state={state} actions={actions} halfYear={halfYear.has(c)} />
+                  <CourseItem
+                    key={c.id} course={c} state={state} actions={actions}
+                    halfYear={halfYear.has(c)} repeated={repeated.has(c)}
+                  />
                 ))}
               </ul>
             </div>
@@ -235,7 +239,9 @@ export function CoursesView({ state, actions, goTo }: Props) {
   )
 }
 
-function CourseItem({ course, state, actions, halfYear }: { course: Course; state: AppState; actions: Actions; halfYear: boolean }) {
+function CourseItem({ course, state, actions, halfYear, repeated }: {
+  course: Course; state: AppState; actions: Actions; halfYear: boolean; repeated: boolean
+}) {
   const main = state.programs.find((p) => p.kind === '主修')
   const failedOrWithdrawn = course.grade && ['停修', 'F', 'X', '不通過'].includes(course.grade)
 
@@ -250,6 +256,9 @@ function CourseItem({ course, state, actions, halfYear }: { course: Course; stat
           )}
           {halfYear && main?.creditRules?.halfYearCounts === false && (
             <span className="chip warn" title="系上規定全年課程只修半年及格者不計入畢業學分；若其實是半年課，請手動改分類">全年課只修上學期</span>
+          )}
+          {repeated && (
+            <span className="chip warn" title="同一門課重複修習只計一次學分，這裡留最後修的那次；若其實是可重複修習的課，請手動改分類">重修，只計最後一次</span>
           )}
           {isCrossSchool(course) && (
             <span className="chip warn" title="臺大系統跨校課程：通識由共同教育中心認列、體育認列選修體育、軍訓不計入，其餘是否計入畢業學分由所屬系所審核">跨校課程，需系所認定</span>

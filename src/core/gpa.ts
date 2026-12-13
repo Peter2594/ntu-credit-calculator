@@ -1,5 +1,6 @@
 import type { Course } from './types.js'
 import { onlineCourseOf } from './onlineCourses.js'
+import { repeatedTakes } from './courses.js'
 
 export type GpaScale = 'ntu' | 'us'
 
@@ -46,12 +47,17 @@ export type GpaReport = {
   /** 本系 GPA：在指定學程被歸為系訂必修或系內選修的課 */
   major: GpaSummary
   semesters: (GpaSummary & { semester: string })[]
-  /** 實得學分：有成績且及格（含通過、抵免），不含停修與不及格 */
+  /**
+   * 實得學分：有成績且及格（含通過、抵免），不含停修與不及格。
+   * 重修的課註冊組只給一次學分，所以較早那次不重複計入。
+   * GPA 則兩次都算 —— 重修不會把舊成績抹掉。
+   */
   earnedCredits: number
 }
 
 export function computeGpa(courses: Course[], programId?: string): GpaReport {
   const graded = courses.filter((c) => c.grade)
+  const repeated = repeatedTakes(courses)
   const inMajor = graded.filter((c) =>
     c.assignments.some((a) => a.programId === programId && (a.category === '系訂必修' || a.category === '限本系選修')),
   )
@@ -67,6 +73,8 @@ export function computeGpa(courses: Course[], programId?: string): GpaReport {
     overall: summarize(graded),
     major: summarize(inMajor),
     semesters,
-    earnedCredits: graded.filter((c) => !NO_CREDIT.has(c.grade!)).reduce((s, c) => s + c.credits, 0),
+    earnedCredits: graded
+      .filter((c) => !NO_CREDIT.has(c.grade!) && !repeated.has(c))
+      .reduce((s, c) => s + c.credits, 0),
   }
 }
