@@ -310,6 +310,17 @@ function CourseItem({ course, state, actions, halfYear }: { course: Course; stat
  * 看起來是課、卻沒被讀出來的列。解析失敗本來是靜默的——使用者只會看到偏低的學分數，
  * 不知道少了什麼——所以直接把原始文字列出來，也方便回報。
  */
+/** 回報用：拿掉成績等第。GitHub issue 是公開且綁真實帳號的，debug 解析只需要欄位結構。 */
+const GRADE_TOKEN = /(^|\s)(?:A\+|A-?|B[+-]?|C[+-]?|D|E|F|X|通過|不通過|停修|抵免|免修)(?=\s|$)/g
+const withoutGrade = (row: string) => {
+  // 只換最後一個：通識領域欄的「B」也長得像等第，換掉會失去回報價值
+  const last = [...row.matchAll(GRADE_TOKEN)].at(-1)
+  const lead = last?.[1]
+  if (!last || lead === undefined || last.index === undefined) return row
+  const at = last.index + lead.length
+  return `${row.slice(0, at)}(成績)${row.slice(at + last[0].length - lead.length)}`
+}
+
 function SkippedRows({ rows }: { rows: string[] }) {
   const [open, setOpen] = useState(false)
   const shown = open ? rows : rows.slice(0, 3)
@@ -333,7 +344,9 @@ function SkippedRows({ rows }: { rows: string[] }) {
           className="btn small"
           href={`https://github.com/Peter2594/ntu-credit-calculator/issues/new?title=${
             encodeURIComponent('有課沒被讀到')}&body=${
-            encodeURIComponent(`沒讀出來的列（已確認不含姓名學號）：\n\n${rows.map((r) => `- ${r}`).join('\n')}`)}`}
+            encodeURIComponent(
+              `沒讀出來的列（已拿掉成績，不含姓名學號）：\n\n${rows.map((r) => `- ${withoutGrade(r)}`).join('\n')}`,
+            )}`}
           target="_blank"
           rel="noreferrer"
         >
@@ -341,7 +354,8 @@ function SkippedRows({ rows }: { rows: string[] }) {
         </a>
       </div>
       <div className="muted small">
-        回報會帶上這幾列的原文（學期、課號、課名、成績），不含你的姓名與學號；送出前可以自己看一遍。
+        <strong>GitHub issue 是公開的</strong>，而且會顯示你的 GitHub 帳號。回報只會帶上學期、課號、
+        識別碼與課名，<strong>成績已經拿掉</strong>，也不含姓名與學號；送出前可以自己再看一遍。
       </div>
     </div>
   )

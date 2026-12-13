@@ -21,8 +21,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEGREES = os.path.join(ROOT, "public", "data", "college-degrees.json")
 OUT = os.path.join(ROOT, "scripts", "college-course-codes.json")
 
-# 下學期才開的課（中國思想史下）在上學期查不到，所以上下學期都查
-SEMESTERS = sys.argv[1:] or ["115-1", "114-2"]
+# 下學期才開的課在上學期查不到；隔年才開、或已停開的課要往前翻幾個學期。
+# 依序查，查到就停，所以多數課只打一次請求。
+SEMESTERS = sys.argv[1:] or ["115-1", "114-2", "114-1", "113-2", "113-1"]
+
+# 學院代碼對照：識別碼前三碼的第一碼是學院（1 文、2 理、3 社科、4 醫、5 工、
+# 6 生農、7 管、8 公衛、9 電資、A 法律、B 生科）。同名多課時用來挑本院開的那一門。
+COLLEGE_PREFIX = {
+    "CLA": "1", "CSCI": "2", "CSS": "3", "CMED": "4", "CENG": "5",
+    "CBA": "6", "CMGT": "7", "CLS": "B",
+}
 BASE = "https://nol.ntu.edu.tw/nol/coursesearch/search_for_02_dpt.php"
 
 ROW = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S | re.I)
@@ -68,6 +76,20 @@ def squash(s: str) -> str:
     return re.sub(r"\s+", "", s)
 
 
+def variants(name: str) -> list[str]:
+    """法規與課程網的寫法不一定一致：台／臺、全形括號、「乙（上）」與「乙上」。"""
+    out, seen = [], set()
+    for v in (name,
+              name.replace("台", "臺"),
+              name.replace("臺", "台"),
+              re.sub(r"([甲乙丙])([上下])$", r"\1（\2）", name),
+              re.sub(r"[（(]([上下])[）)]$", r"\1", name)):
+        if v not in seen:
+            seen.add(v)
+            out.append(v)
+    return out
+
+
 def main():
     degrees = json.load(io.open(DEGREES, encoding="utf-8"))["degrees"]
     names = sorted({c["name"] for d in degrees for c in d["courses"]})
@@ -80,22 +102,28 @@ def main():
         if name in cache:
             continue
         exact = []
-        for sem in SEMESTERS:
-            try:
-                rows = search(name, sem)
-            except Exception as exc:  # noqa: BLE001 - 單一課名查不到不該中斷整批
-                print(f"  ! {name} ({sem}): {exc}", file=sys.stderr)
-                continue
-            exact += [r for r in rows if squash(r["title"]) == squash(name)]
-            time.sleep(0.3)
+        for spelling in variants(name):
+            for sem in SEMESTERS:
+                try:
+                    rows = search(spelling, sem)
+                except Exception as exc:  # noqa: BLE001 - 單一課名查不到不該中斷整批
+                    print(f"  ! {name} ({sem}): {exc}", file=sys.stderr)
+                    continue
+                exact += [r for r in rows if squash(r["title"]) == squash(spelling)]
+                time.sleep(0.3)
+                if exact:
+                    break
             if exact:
                 break
         codes = sorted({r["code"] for r in exact})
         prefixes = sorted({r["identifier"][:3] for r in exact})
+        # 課號與開課單位要成對存，否則同名多課時分不出哪個課號屬於哪個系
+        candidates = sorted({(r["code"], r["identifier"][:3]) for r in exact})
         cache[name] = {
             "code": codes[0] if len(codes) == 1 else "",
             "codes": codes,
             "deptPrefixes": prefixes,
+            "candidates": [{"code": c, "deptPrefix": p} for c, p in candidates],
             "hits": len(exact),
         }
         print(f"[{n}/{len(names)}] {name} -> {codes if codes else '找不到'}", file=sys.stderr)

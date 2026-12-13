@@ -67,7 +67,8 @@ describe('院學士資料', () => {
   it('有課號的科目夠多，不然等於沒補', () => {
     const all = degrees.flatMap((d) => d.courses)
     const withCode = all.filter((c) => c.code)
-    expect(withCode.length / all.length).toBeGreaterThan(0.5)
+    // 目前 72%；往前翻學期、試異體字、用學院消解同名多課之後的水準，掉下來代表查詢壞了
+    expect(withCode.length / all.length).toBeGreaterThan(0.65)
   })
 
   it('沒有把聯絡人信箱之類的個資抄進公開資料', () => {

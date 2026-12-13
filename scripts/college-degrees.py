@@ -37,8 +37,34 @@ def many(group, *pairs):
 degrees = []
 
 
+# 識別碼前三碼的第一碼就是學院：1 文、2 理、3 社科、4 醫、5 工、6 生農、7 管、9 電資、B 生科。
+# 同名多課時，本院開的那一門才是院學士要的（例如生科院的「微生物學」是 B01 生科系，
+# 不是生農院 613 植微系開的同名課）。
+COLLEGE_PREFIX = {
+    "CLA": "1", "CSCI": "2", "CSS": "3", "CMED": "4", "CENG": "5",
+    "CBA": "6", "CMGT": "7", "CLS": "B",
+}
+
+
+def resolve_by_college(entry, college_code):
+    """同名多課時，挑本院開的那一門；本院只有一門符合才算數。"""
+    want = COLLEGE_PREFIX.get(college_code)
+    candidates = (entry or {}).get("candidates") or []
+    if not want or len(candidates) < 2:
+        return None
+    mine = {c["code"] for c in candidates if c["deptPrefix"].startswith(want)}
+    return mine.pop() if len(mine) == 1 else None
+
+
 def degree(code, college, name, total, published, rules, groups, courses, requirements=None,
            gen_ed_domains=None, group_rules=None, no_course_table=False):
+    # c() 只掛得上全校唯一的課號；同名多課留到這裡用學院消解
+    for course in courses:
+        if "code" not in course:
+            resolved = resolve_by_college(CODES.get(course["name"]), code)
+            if resolved:
+                course["code"] = resolved
+
     entry = {
         "code": code,
         "college": college,

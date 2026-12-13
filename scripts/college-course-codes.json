@@ -1,16 +1,27 @@
 {
 "courses": {
 "Python在生物學的應用": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "R語言在生態學的應用": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "EEB5082",
+"deptPrefix": "B44"
+}
+],
+"code": "EEB5082",
+"codes": [
+"EEB5082"
+],
+"deptPrefixes": [
+"B44"
+],
+"hits": 4
 },
 "《判斷力批判》的哲學構想": {
 "code": "Phl7953",
@@ -46,6 +57,12 @@
 "source": "文學院院學士課程清單"
 },
 "世界史二": {
+"candidates": [
+{
+"code": "Hist1014",
+"deptPrefix": "103"
+}
+],
 "code": "Hist1014",
 "codes": [
 "Hist1014"
@@ -67,6 +84,12 @@
 "source": "文學院院學士課程清單"
 },
 "中國史二": {
+"candidates": [
+{
+"code": "Hist1010",
+"deptPrefix": "103"
+}
+],
 "code": "Hist1010",
 "codes": [
 "Hist1010"
@@ -88,6 +111,12 @@
 "source": "文學院院學士課程清單"
 },
 "中國大陸政治經濟發展": {
+"candidates": [
+{
+"code": "PS4002",
+"deptPrefix": "302"
+}
+],
 "code": "PS4002",
 "codes": [
 "PS4002"
@@ -120,6 +149,12 @@
 "source": "文學院院學士課程清單"
 },
 "中國思想史下": {
+"candidates": [
+{
+"code": "CHIN3004",
+"deptPrefix": "CHI"
+}
+],
 "code": "CHIN3004",
 "codes": [
 "CHIN3004"
@@ -141,6 +176,16 @@
 "source": "文學院院學士課程清單"
 },
 "中國文學史下": {
+"candidates": [
+{
+"code": "CHIN2004",
+"deptPrefix": "CHI"
+},
+{
+"code": "CHIN2286",
+"deptPrefix": "CHI"
+}
+],
 "code": "",
 "codes": [
 "CHIN2004",
@@ -174,6 +219,12 @@
 "source": "文學院院學士課程清單"
 },
 "中級日語下": {
+"candidates": [
+{
+"code": "JpnL2002",
+"deptPrefix": "107"
+}
+],
 "code": "JpnL2002",
 "codes": [
 "JpnL2002"
@@ -184,6 +235,12 @@
 "hits": 4
 },
 "中華民國憲法及政府一": {
+"candidates": [
+{
+"code": "PS1031",
+"deptPrefix": "302"
+}
+],
 "code": "PS1031",
 "codes": [
 "PS1031"
@@ -194,6 +251,12 @@
 "hits": 9
 },
 "中華民國憲法及政府二": {
+"candidates": [
+{
+"code": "PS1032",
+"deptPrefix": "302"
+}
+],
 "code": "PS1032",
 "codes": [
 "PS1032"
@@ -281,10 +344,20 @@
 "source": "文學院院學士課程清單"
 },
 "人體動作與力學分析": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "DBME5021",
+"deptPrefix": "DBM"
+}
+],
+"code": "DBME5021",
+"codes": [
+"DBME5021"
+],
+"deptPrefixes": [
+"DBM"
+],
+"hits": 6
 },
 "佛學概論": {
 "code": "Phl3022",
@@ -309,12 +382,23 @@
 "source": "文學院院學士課程清單"
 },
 "作業研究應用與實作": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "作業管理": {
+"candidates": [
+{
+"code": "IM3003",
+"deptPrefix": "705"
+},
+{
+"code": "MBA7004",
+"deptPrefix": "741"
+}
+],
 "code": "",
 "codes": [
 "IM3003",
@@ -327,6 +411,12 @@
 "hits": 2
 },
 "作物生產概論": {
+"candidates": [
+{
+"code": "Agron1005",
+"deptPrefix": "601"
+}
+],
 "code": "Agron1005",
 "codes": [
 "Agron1005"
@@ -337,6 +427,12 @@
 "hits": 2
 },
 "個體經濟學上": {
+"candidates": [
+{
+"code": "ECON2018",
+"deptPrefix": "ECO"
+}
+],
 "code": "ECON2018",
 "codes": [
 "ECON2018"
@@ -347,6 +443,12 @@
 "hits": 8
 },
 "個體經濟學下": {
+"candidates": [
+{
+"code": "ECON2019",
+"deptPrefix": "ECO"
+}
+],
 "code": "ECON2019",
 "codes": [
 "ECON2019"
@@ -357,6 +459,12 @@
 "hits": 8
 },
 "個體經濟學原理與實習": {
+"candidates": [
+{
+"code": "ECON1020",
+"deptPrefix": "ECO"
+}
+],
 "code": "ECON1020",
 "codes": [
 "ECON1020"
@@ -389,12 +497,19 @@
 "source": "文學院院學士課程清單"
 },
 "光合作用與光植物生理學": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "全球大氣環流": {
+"candidates": [
+{
+"code": "AtmSci7064",
+"deptPrefix": "229"
+}
+],
 "code": "AtmSci7064",
 "codes": [
 "AtmSci7064"
@@ -405,6 +520,12 @@
 "hits": 3
 },
 "典藏自然：自然史博物館巡禮": {
+"candidates": [
+{
+"code": "EEB5097",
+"deptPrefix": "B44"
+}
+],
 "code": "EEB5097",
 "codes": [
 "EEB5097"
@@ -415,12 +536,19 @@
 "hits": 2
 },
 "分子演化：理論與實作": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "分析化學": {
+"candidates": [
+{
+"code": "Chem2040",
+"deptPrefix": "203"
+}
+],
 "code": "Chem2040",
 "codes": [
 "Chem2040"
@@ -431,42 +559,54 @@
 "hits": 3
 },
 "分析化學乙上": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "分析化學乙下": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "利用深海底泥了解氣候變遷": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "前瞻講座課程": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "前瞻議題Ⅰ＆Ⅱ：氣候服務與環境永續": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "前瞻議題Ⅲ＆Ⅳ：微型感測與災害治理": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "動力學": {
+"candidates": [
+{
+"code": "ME1006",
+"deptPrefix": "502"
+}
+],
 "code": "ME1006",
 "codes": [
 "ME1006"
@@ -477,6 +617,12 @@
 "hits": 4
 },
 "動物生理學": {
+"candidates": [
+{
+"code": "LS3014",
+"deptPrefix": "B01"
+}
+],
 "code": "LS3014",
 "codes": [
 "LS3014"
@@ -487,6 +633,12 @@
 "hits": 1
 },
 "化學海洋概論": {
+"candidates": [
+{
+"code": "Ocean5128",
+"deptPrefix": "241"
+}
+],
 "code": "Ocean5128",
 "codes": [
 "Ocean5128"
@@ -541,10 +693,26 @@
 "source": "文學院院學士課程清單"
 },
 "古典社會學理論": {
+"candidates": [
+{
+"code": "Soc3057",
+"deptPrefix": "305"
+},
+{
+"code": "Soc7041",
+"deptPrefix": "325"
+}
+],
 "code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"codes": [
+"Soc3057",
+"Soc7041"
+],
+"deptPrefixes": [
+"305",
+"325"
+],
+"hits": 3
 },
 "古典美學": {
 "code": "Phl3808",
@@ -558,30 +726,67 @@
 "source": "文學院院學士課程清單"
 },
 "古海洋學導論": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "Geo7065",
+"deptPrefix": "224"
+}
+],
+"code": "Geo7065",
+"codes": [
+"Geo7065"
+],
+"deptPrefixes": [
+"224"
+],
+"hits": 2
 },
 "古湖泊學": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "台灣史一": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "Hist1015",
+"deptPrefix": "103"
+}
+],
+"code": "Hist1015",
+"codes": [
+"Hist1015"
+],
+"deptPrefixes": [
+"103"
+],
+"hits": 3
 },
 "台灣史二": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "Hist1016",
+"deptPrefix": "103"
+}
+],
+"code": "Hist1016",
+"codes": [
+"Hist1016"
+],
+"deptPrefixes": [
+"103"
+],
+"hits": 3
 },
 "史學導論": {
+"candidates": [
+{
+"code": "Hist1004",
+"deptPrefix": "103"
+}
+],
 "code": "Hist1004",
 "codes": [
 "Hist1004"
@@ -592,6 +797,12 @@
 "hits": 4
 },
 "商用日文": {
+"candidates": [
+{
+"code": "JpnL3050",
+"deptPrefix": "107"
+}
+],
 "code": "JpnL3050",
 "codes": [
 "JpnL3050"
@@ -602,6 +813,20 @@
 "hits": 2
 },
 "商管程式設計": {
+"candidates": [
+{
+"code": "Acc5050",
+"deptPrefix": "722"
+},
+{
+"code": "MBA5084",
+"deptPrefix": "741"
+},
+{
+"code": "MGT1006",
+"deptPrefix": "700"
+}
+],
 "code": "",
 "codes": [
 "Acc5050",
@@ -616,12 +841,19 @@
 "hits": 8
 },
 "國際行銷管理": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "國際關係一": {
+"candidates": [
+{
+"code": "PS1011",
+"deptPrefix": "302"
+}
+],
 "code": "PS1011",
 "codes": [
 "PS1011"
@@ -632,6 +864,12 @@
 "hits": 7
 },
 "國際關係二": {
+"candidates": [
+{
+"code": "PS1012",
+"deptPrefix": "302"
+}
+],
 "code": "PS1012",
 "codes": [
 "PS1012"
@@ -642,6 +880,12 @@
 "hits": 6
 },
 "國際關係史一": {
+"candidates": [
+{
+"code": "PS2201",
+"deptPrefix": "302"
+}
+],
 "code": "PS2201",
 "codes": [
 "PS2201"
@@ -652,6 +896,12 @@
 "hits": 2
 },
 "國際關係史二": {
+"candidates": [
+{
+"code": "PS2202",
+"deptPrefix": "302"
+}
+],
 "code": "PS2202",
 "codes": [
 "PS2202"
@@ -706,6 +956,12 @@
 "source": "文學院院學士課程清單"
 },
 "土壤學": {
+"candidates": [
+{
+"code": "AC2003",
+"deptPrefix": "603"
+}
+],
 "code": "AC2003",
 "codes": [
 "AC2003"
@@ -716,6 +972,12 @@
 "hits": 5
 },
 "土壤學實驗": {
+"candidates": [
+{
+"code": "AC2004",
+"deptPrefix": "603"
+}
+],
 "code": "AC2004",
 "codes": [
 "AC2004"
@@ -726,24 +988,42 @@
 "hits": 6
 },
 "地球歷史": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "地球氣候學": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "Geo4011",
+"deptPrefix": "204"
+}
+],
+"code": "Geo4011",
+"codes": [
+"Geo4011"
+],
+"deptPrefixes": [
+"204"
+],
+"hits": 1
 },
 "地球物理探勘概論": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "地球系統模式": {
+"candidates": [
+{
+"code": "Ocean7181",
+"deptPrefix": "241"
+}
+],
 "code": "Ocean7181",
 "codes": [
 "Ocean7181"
@@ -754,12 +1034,19 @@
 "hits": 2
 },
 "地科專題研究": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "地質調查一": {
+"candidates": [
+{
+"code": "Geo2012",
+"deptPrefix": "204"
+}
+],
 "code": "Geo2012",
 "codes": [
 "Geo2012"
@@ -770,6 +1057,12 @@
 "hits": 2
 },
 "地質調查二": {
+"candidates": [
+{
+"code": "Geo2013",
+"deptPrefix": "204"
+}
+],
 "code": "Geo2013",
 "codes": [
 "Geo2013"
@@ -780,6 +1073,12 @@
 "hits": 6
 },
 "地質資源": {
+"candidates": [
+{
+"code": "Geo4001",
+"deptPrefix": "204"
+}
+],
 "code": "Geo4001",
 "codes": [
 "Geo4001"
@@ -790,6 +1089,12 @@
 "hits": 2
 },
 "基因體學": {
+"candidates": [
+{
+"code": "Genom5001",
+"deptPrefix": "455"
+}
+],
 "code": "Genom5001",
 "codes": [
 "Genom5001"
@@ -800,18 +1105,44 @@
 "hits": 7
 },
 "基本邏輯": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "Phl1008",
+"deptPrefix": "104"
+}
+],
+"code": "Phl1008",
+"codes": [
+"Phl1008"
+],
+"deptPrefixes": [
+"104"
+],
+"hits": 3
 },
 "基礎海洋統計": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "Ocean5058",
+"deptPrefix": "241"
+}
+],
+"code": "Ocean5058",
+"codes": [
+"Ocean5058"
+],
+"deptPrefixes": [
+"241"
+],
+"hits": 3
 },
 "大氣動力學一": {
+"candidates": [
+{
+"code": "AtmSci3001",
+"deptPrefix": "209"
+}
+],
 "code": "AtmSci3001",
 "codes": [
 "AtmSci3001"
@@ -822,6 +1153,12 @@
 "hits": 3
 },
 "大氣科學概論": {
+"candidates": [
+{
+"code": "AtmSci1009",
+"deptPrefix": "209"
+}
+],
 "code": "AtmSci1009",
 "codes": [
 "AtmSci1009"
@@ -832,6 +1169,12 @@
 "hits": 2
 },
 "大氣程式實作": {
+"candidates": [
+{
+"code": "AtmSci5085",
+"deptPrefix": "229"
+}
+],
 "code": "AtmSci5085",
 "codes": [
 "AtmSci5085"
@@ -853,6 +1196,36 @@
 "source": "文學院院學士課程清單"
 },
 "學士論文": {
+"candidates": [
+{
+"code": "AtmSci4009",
+"deptPrefix": "209"
+},
+{
+"code": "FL4214",
+"deptPrefix": "102"
+},
+{
+"code": "Hist4997",
+"deptPrefix": "103"
+},
+{
+"code": "LIS4020",
+"deptPrefix": "106"
+},
+{
+"code": "ME5999",
+"deptPrefix": "522"
+},
+{
+"code": "OT4033",
+"deptPrefix": "409"
+},
+{
+"code": "PT6009",
+"deptPrefix": "408"
+}
+],
 "code": "",
 "codes": [
 "AtmSci4009",
@@ -875,8 +1248,31 @@
 "hits": 25
 },
 "專題研究": {
+"candidates": [
+{
+"code": "CHIN7321",
+"deptPrefix": "CHI"
+},
+{
+"code": "FL7321",
+"deptPrefix": "122"
+},
+{
+"code": "Hist7001",
+"deptPrefix": "123"
+},
+{
+"code": "Hist8007",
+"deptPrefix": "123"
+},
+{
+"code": "LING5414",
+"deptPrefix": "LIN"
+}
+],
 "code": "",
 "codes": [
+"CHIN7321",
 "FL7321",
 "Hist7001",
 "Hist8007",
@@ -885,11 +1281,34 @@
 "deptPrefixes": [
 "122",
 "123",
+"CHI",
 "LIN"
 ],
-"hits": 47
+"hits": 61
 },
 "專題研究一": {
+"candidates": [
+{
+"code": "CliLab1006",
+"deptPrefix": "404"
+},
+{
+"code": "FL8066",
+"deptPrefix": "122"
+},
+{
+"code": "LIS3030",
+"deptPrefix": "106"
+},
+{
+"code": "LIS7011",
+"deptPrefix": "126"
+},
+{
+"code": "PTCSL7245",
+"deptPrefix": "146"
+}
+],
 "code": "",
 "codes": [
 "CliLab1006",
@@ -908,6 +1327,76 @@
 "hits": 38
 },
 "專題討論一": {
+"candidates": [
+{
+"code": "AGEC7001",
+"deptPrefix": "AGE"
+},
+{
+"code": "AGEC8001",
+"deptPrefix": "AGE"
+},
+{
+"code": "AM7001",
+"deptPrefix": "543"
+},
+{
+"code": "BP8027",
+"deptPrefix": "544"
+},
+{
+"code": "CHIN0008",
+"deptPrefix": "CHI"
+},
+{
+"code": "Forest4021",
+"deptPrefix": "605"
+},
+{
+"code": "Geo7007",
+"deptPrefix": "224"
+},
+{
+"code": "Geo8001",
+"deptPrefix": "224"
+},
+{
+"code": "Geog7006",
+"deptPrefix": "228"
+},
+{
+"code": "Geog8002",
+"deptPrefix": "228"
+},
+{
+"code": "HORT7001",
+"deptPrefix": "HOR"
+},
+{
+"code": "HORT8001",
+"deptPrefix": "HOR"
+},
+{
+"code": "Hist4991",
+"deptPrefix": "103"
+},
+{
+"code": "IPCS7010",
+"deptPrefix": "IPC"
+},
+{
+"code": "IPCS8001",
+"deptPrefix": "IPC"
+},
+{
+"code": "PT7046",
+"deptPrefix": "428"
+},
+{
+"code": "Phys7010",
+"deptPrefix": "222"
+}
+],
 "code": "",
 "codes": [
 "AGEC7001",
@@ -945,6 +1434,44 @@
 "hits": 46
 },
 "專題討論二": {
+"candidates": [
+{
+"code": "AGEC7002",
+"deptPrefix": "AGE"
+},
+{
+"code": "AGEC8002",
+"deptPrefix": "AGE"
+},
+{
+"code": "FOOD7007",
+"deptPrefix": "FOO"
+},
+{
+"code": "Geog7002",
+"deptPrefix": "228"
+},
+{
+"code": "Geog8003",
+"deptPrefix": "228"
+},
+{
+"code": "HORT7002",
+"deptPrefix": "HOR"
+},
+{
+"code": "HORT8002",
+"deptPrefix": "HOR"
+},
+{
+"code": "IPCS7011",
+"deptPrefix": "IPC"
+},
+{
+"code": "IPCS8002",
+"deptPrefix": "IPC"
+}
+],
 "code": "",
 "codes": [
 "AGEC7002",
@@ -967,6 +1494,20 @@
 "hits": 19
 },
 "工程圖學": {
+"candidates": [
+{
+"code": "CIE1005",
+"deptPrefix": "501"
+},
+{
+"code": "ESOE1014",
+"deptPrefix": "ESO"
+},
+{
+"code": "ME1003",
+"deptPrefix": "502"
+}
+],
 "code": "",
 "codes": [
 "CIE1005",
@@ -981,18 +1522,26 @@
 "hits": 11
 },
 "工程導論一": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "工程數學": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "工程材料": {
+"candidates": [
+{
+"code": "ME2004",
+"deptPrefix": "502"
+}
+],
 "code": "ME2004",
 "codes": [
 "ME2004"
@@ -1014,6 +1563,12 @@
 "source": "文學院院學士課程清單"
 },
 "形上學": {
+"candidates": [
+{
+"code": "Phl2064",
+"deptPrefix": "104"
+}
+],
 "code": "Phl2064",
 "codes": [
 "Phl2064"
@@ -1046,6 +1601,16 @@
 "source": "文學院院學士課程清單"
 },
 "微生物學": {
+"candidates": [
+{
+"code": "LS3020",
+"deptPrefix": "B01"
+},
+{
+"code": "PPM1007",
+"deptPrefix": "613"
+}
+],
 "code": "",
 "codes": [
 "LS3020",
@@ -1058,6 +1623,12 @@
 "hits": 2
 },
 "微積分1": {
+"candidates": [
+{
+"code": "MATH4006",
+"deptPrefix": "MAT"
+}
+],
 "code": "MATH4006",
 "codes": [
 "MATH4006"
@@ -1068,6 +1639,12 @@
 "hits": 79
 },
 "微積分2": {
+"candidates": [
+{
+"code": "MATH4007",
+"deptPrefix": "MAT"
+}
+],
 "code": "MATH4007",
 "codes": [
 "MATH4007"
@@ -1078,6 +1655,12 @@
 "hits": 79
 },
 "微積分3": {
+"candidates": [
+{
+"code": "MATH4008",
+"deptPrefix": "MAT"
+}
+],
 "code": "MATH4008",
 "codes": [
 "MATH4008"
@@ -1088,6 +1671,12 @@
 "hits": 78
 },
 "微積分4": {
+"candidates": [
+{
+"code": "MATH4009",
+"deptPrefix": "MAT"
+}
+],
 "code": "MATH4009",
 "codes": [
 "MATH4009"
@@ -1098,12 +1687,19 @@
 "hits": 40
 },
 "微積分4-在經濟商管的應用": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "微積分一": {
+"candidates": [
+{
+"code": "MATH1211",
+"deptPrefix": "MAT"
+}
+],
 "code": "MATH1211",
 "codes": [
 "MATH1211"
@@ -1114,12 +1710,19 @@
 "hits": 1
 },
 "微積分三": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "微積分二": {
+"candidates": [
+{
+"code": "MATH1210",
+"deptPrefix": "MAT"
+}
+],
 "code": "MATH1210",
 "codes": [
 "MATH1210"
@@ -1130,12 +1733,19 @@
 "hits": 1
 },
 "微積分四": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "微積分預備課程": {
+"candidates": [
+{
+"code": "MATH4012",
+"deptPrefix": "MAT"
+}
+],
 "code": "MATH4012",
 "codes": [
 "MATH4012"
@@ -1146,6 +1756,7 @@
 "hits": 2
 },
 "性別社會學": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
@@ -1163,18 +1774,30 @@
 "source": "文學院院學士課程清單"
 },
 "應用力學一": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "應用力學二": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "投資學": {
+"candidates": [
+{
+"code": "Fin2008",
+"deptPrefix": "703"
+},
+{
+"code": "IB3004",
+"deptPrefix": "704"
+}
+],
 "code": "",
 "codes": [
 "Fin2008",
@@ -1198,10 +1821,20 @@
 "source": "文學院院學士課程清單"
 },
 "放射性廢棄物地質處置概論": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "Geo5175",
+"deptPrefix": "224"
+}
+],
+"code": "Geo5175",
+"codes": [
+"Geo5175"
+],
+"deptPrefixes": [
+"224"
+],
+"hits": 2
 },
 "政府檔案管理": {
 "code": "LIS4017",
@@ -1215,6 +1848,12 @@
 "source": "文學院院學士課程清單"
 },
 "政治學一": {
+"candidates": [
+{
+"code": "PS1005",
+"deptPrefix": "302"
+}
+],
 "code": "PS1005",
 "codes": [
 "PS1005"
@@ -1225,6 +1864,12 @@
 "hits": 4
 },
 "政治學二": {
+"candidates": [
+{
+"code": "PS1006",
+"deptPrefix": "302"
+}
+],
 "code": "PS1006",
 "codes": [
 "PS1006"
@@ -1235,6 +1880,12 @@
 "hits": 4
 },
 "整合行銷傳播": {
+"candidates": [
+{
+"code": "BICD3030",
+"deptPrefix": "BIC"
+}
+],
 "code": "BICD3030",
 "codes": [
 "BICD3030"
@@ -1267,6 +1918,12 @@
 "source": "文學院院學士課程清單"
 },
 "文學作品讀法下": {
+"candidates": [
+{
+"code": "FL1014",
+"deptPrefix": "102"
+}
+],
 "code": "FL1014",
 "codes": [
 "FL1014"
@@ -1277,6 +1934,7 @@
 "hits": 2
 },
 "新產品開發與行銷": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
@@ -1294,6 +1952,12 @@
 "source": "文學院院學士課程清單"
 },
 "方案設計與評估": {
+"candidates": [
+{
+"code": "SW3001",
+"deptPrefix": "310"
+}
+],
 "code": "SW3001",
 "codes": [
 "SW3001"
@@ -1304,10 +1968,20 @@
 "hits": 2
 },
 "族群遺傳學": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "Agron5095",
+"deptPrefix": "621"
+}
+],
+"code": "Agron5095",
+"codes": [
+"Agron5095"
+],
+"deptPrefixes": [
+"621"
+],
+"hits": 4
 },
 "日本史": {
 "code": "Hist2140",
@@ -1332,6 +2006,12 @@
 "source": "文學院院學士課程清單"
 },
 "日本文學史下": {
+"candidates": [
+{
+"code": "JpnL3004",
+"deptPrefix": "107"
+}
+],
 "code": "JpnL3004",
 "codes": [
 "JpnL3004"
@@ -1342,6 +2022,12 @@
 "hits": 2
 },
 "日本文學名著選讀下": {
+"candidates": [
+{
+"code": "JpnL3008",
+"deptPrefix": "107"
+}
+],
 "code": "JpnL3008",
 "codes": [
 "JpnL3008"
@@ -1363,6 +2049,12 @@
 "source": "文學院院學士課程清單"
 },
 "日本語言學概論下": {
+"candidates": [
+{
+"code": "JpnL3002",
+"deptPrefix": "107"
+}
+],
 "code": "JpnL3002",
 "codes": [
 "JpnL3002"
@@ -1406,12 +2098,19 @@
 "source": "文學院院學士課程清單"
 },
 "普通化學": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "普通化學丙": {
+"candidates": [
+{
+"code": "Chem1009",
+"deptPrefix": "203"
+}
+],
 "code": "Chem1009",
 "codes": [
 "Chem1009"
@@ -1422,6 +2121,12 @@
 "hits": 39
 },
 "普通化學實驗": {
+"candidates": [
+{
+"code": "Chem1010",
+"deptPrefix": "203"
+}
+],
 "code": "Chem1010",
 "codes": [
 "Chem1010"
@@ -1432,6 +2137,12 @@
 "hits": 17
 },
 "普通心理學": {
+"candidates": [
+{
+"code": "Psy1007",
+"deptPrefix": "207"
+}
+],
 "code": "Psy1007",
 "codes": [
 "Psy1007"
@@ -1442,12 +2153,19 @@
 "hits": 27
 },
 "普通物理學": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "普通物理學乙": {
+"candidates": [
+{
+"code": "Phys1008",
+"deptPrefix": "202"
+}
+],
 "code": "Phys1008",
 "codes": [
 "Phys1008"
@@ -1458,18 +2176,26 @@
 "hits": 7
 },
 "普通物理學實驗": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "普通生物學": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "普通生物學丙": {
+"candidates": [
+{
+"code": "LS1009",
+"deptPrefix": "B01"
+}
+],
 "code": "LS1009",
 "codes": [
 "LS1009"
@@ -1480,6 +2206,12 @@
 "hits": 14
 },
 "普通生物學乙上": {
+"candidates": [
+{
+"code": "LS1007",
+"deptPrefix": "B01"
+}
+],
 "code": "LS1007",
 "codes": [
 "LS1007"
@@ -1490,6 +2222,12 @@
 "hits": 7
 },
 "普通生物學乙下": {
+"candidates": [
+{
+"code": "LS1008",
+"deptPrefix": "B01"
+}
+],
 "code": "LS1008",
 "codes": [
 "LS1008"
@@ -1500,6 +2238,12 @@
 "hits": 7
 },
 "普通生物學實驗乙上": {
+"candidates": [
+{
+"code": "LS1015",
+"deptPrefix": "B01"
+}
+],
 "code": "LS1015",
 "codes": [
 "LS1015"
@@ -1510,6 +2254,12 @@
 "hits": 6
 },
 "普通生物學實驗乙下": {
+"candidates": [
+{
+"code": "LS1016",
+"deptPrefix": "B01"
+}
+],
 "code": "LS1016",
 "codes": [
 "LS1016"
@@ -1520,6 +2270,12 @@
 "hits": 6
 },
 "智慧農業導論": {
+"candidates": [
+{
+"code": "CBA5059",
+"deptPrefix": "600"
+}
+],
 "code": "CBA5059",
 "codes": [
 "CBA5059"
@@ -1530,6 +2286,12 @@
 "hits": 1
 },
 "書報討論（一）": {
+"candidates": [
+{
+"code": "LS4001",
+"deptPrefix": "B01"
+}
+],
 "code": "LS4001",
 "codes": [
 "LS4001"
@@ -1540,6 +2302,12 @@
 "hits": 6
 },
 "書報討論（二）": {
+"candidates": [
+{
+"code": "LS4002",
+"deptPrefix": "B01"
+}
+],
 "code": "LS4002",
 "codes": [
 "LS4002"
@@ -1561,6 +2329,12 @@
 "source": "文學院院學士課程清單"
 },
 "會計學原理上": {
+"candidates": [
+{
+"code": "MGT1001",
+"deptPrefix": "700"
+}
+],
 "code": "MGT1001",
 "codes": [
 "MGT1001"
@@ -1571,6 +2345,12 @@
 "hits": 1
 },
 "會計學原理下": {
+"candidates": [
+{
+"code": "MGT1002",
+"deptPrefix": "700"
+}
+],
 "code": "MGT1002",
 "codes": [
 "MGT1002"
@@ -1581,12 +2361,19 @@
 "hits": 1
 },
 "會計資訊系統與數據分析": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "有機化學": {
+"candidates": [
+{
+"code": "Chem2020",
+"deptPrefix": "203"
+}
+],
 "code": "Chem2020",
 "codes": [
 "Chem2020"
@@ -1597,6 +2384,12 @@
 "hits": 2
 },
 "有機化學實驗": {
+"candidates": [
+{
+"code": "Chem2035",
+"deptPrefix": "203"
+}
+],
 "code": "Chem2035",
 "codes": [
 "Chem2035"
@@ -1607,6 +2400,16 @@
 "hits": 2
 },
 "期貨與選擇權": {
+"candidates": [
+{
+"code": "ECON4036",
+"deptPrefix": "ECO"
+},
+{
+"code": "Fin4001",
+"deptPrefix": "703"
+}
+],
 "code": "",
 "codes": [
 "ECON4036",
@@ -1619,6 +2422,24 @@
 "hits": 3
 },
 "材料力學": {
+"candidates": [
+{
+"code": "CIE2006",
+"deptPrefix": "501"
+},
+{
+"code": "DBME2006",
+"deptPrefix": "DBM"
+},
+{
+"code": "DBME7069",
+"deptPrefix": "DBM"
+},
+{
+"code": "MSE2016",
+"deptPrefix": "507"
+}
+],
 "code": "",
 "codes": [
 "CIE2006",
@@ -1634,16 +2455,27 @@
 "hits": 7
 },
 "材料科學導論上": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "東亞導論": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "COSS1001",
+"deptPrefix": "COS"
+}
+],
+"code": "COSS1001",
+"codes": [
+"COSS1001"
+],
+"deptPrefixes": [
+"COS"
+],
+"hits": 4
 },
 "東亞文化交流史": {
 "code": "Hist1626",
@@ -1679,6 +2511,12 @@
 "source": "文學院院學士課程清單"
 },
 "植物生理學": {
+"candidates": [
+{
+"code": "LS3016",
+"deptPrefix": "B01"
+}
+],
 "code": "LS3016",
 "codes": [
 "LS3016"
@@ -1733,10 +2571,20 @@
 "source": "文學院院學士課程清單"
 },
 "歐美專題講座": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "COSS1006",
+"deptPrefix": "COS"
+}
+],
+"code": "COSS1006",
+"codes": [
+"COSS1006"
+],
+"deptPrefixes": [
+"COS"
+],
+"hits": 3
 },
 "正義的理論與實踐": {
 "code": "Phl1905",
@@ -1761,18 +2609,44 @@
 "source": "文學院院學士課程清單"
 },
 "比較政府一": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "PS2001",
+"deptPrefix": "302"
+}
+],
+"code": "PS2001",
+"codes": [
+"PS2001"
+],
+"deptPrefixes": [
+"302"
+],
+"hits": 8
 },
 "比較政府二": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "PS2002",
+"deptPrefix": "302"
+}
+],
+"code": "PS2002",
+"codes": [
+"PS2002"
+],
+"deptPrefixes": [
+"302"
+],
+"hits": 6
 },
 "氣候學": {
+"candidates": [
+{
+"code": "AtmSci4004",
+"deptPrefix": "209"
+}
+],
 "code": "AtmSci4004",
 "codes": [
 "AtmSci4004"
@@ -1783,6 +2657,12 @@
 "hits": 3
 },
 "氣候學及實習": {
+"candidates": [
+{
+"code": "Geog2002",
+"deptPrefix": "208"
+}
+],
 "code": "Geog2002",
 "codes": [
 "Geog2002"
@@ -1793,6 +2673,12 @@
 "hits": 3
 },
 "氣候變遷問題與對策": {
+"candidates": [
+{
+"code": "IPCS7039",
+"deptPrefix": "IPC"
+}
+],
 "code": "IPCS7039",
 "codes": [
 "IPCS7039"
@@ -1803,12 +2689,19 @@
 "hits": 2
 },
 "氣候變遷科學": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "氣候變遷與人居環境議題實作": {
+"candidates": [
+{
+"code": "IPCS5013",
+"deptPrefix": "IPC"
+}
+],
 "code": "IPCS5013",
 "codes": [
 "IPCS5013"
@@ -1819,6 +2712,12 @@
 "hits": 2
 },
 "氣候變遷與環境生態": {
+"candidates": [
+{
+"code": "BSE5071",
+"deptPrefix": "622"
+}
+],
 "code": "BSE5071",
 "codes": [
 "BSE5071"
@@ -1829,6 +2728,12 @@
 "hits": 2
 },
 "氣候資料分析及數據應用": {
+"candidates": [
+{
+"code": "IPCS5016",
+"deptPrefix": "IPC"
+}
+],
 "code": "IPCS5016",
 "codes": [
 "IPCS5016"
@@ -1839,6 +2744,12 @@
 "hits": 2
 },
 "水文學": {
+"candidates": [
+{
+"code": "CIE3011",
+"deptPrefix": "501"
+}
+],
 "code": "CIE3011",
 "codes": [
 "CIE3011"
@@ -1849,18 +2760,44 @@
 "hits": 2
 },
 "水聲海洋學": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "Ocean5060",
+"deptPrefix": "241"
+}
+],
+"code": "Ocean5060",
+"codes": [
+"Ocean5060"
+],
+"deptPrefixes": [
+"241"
+],
+"hits": 2
 },
 "永續治理與影響力": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "BSE5192",
+"deptPrefix": "622"
+}
+],
+"code": "BSE5192",
+"codes": [
+"BSE5192"
+],
+"deptPrefixes": [
+"622"
+],
+"hits": 4
 },
 "永續科學的研究方法": {
+"candidates": [
+{
+"code": "IPCS7048",
+"deptPrefix": "IPC"
+}
+],
 "code": "IPCS7048",
 "codes": [
 "IPCS7048"
@@ -1871,6 +2808,12 @@
 "hits": 2
 },
 "永續轉型理論與應用": {
+"candidates": [
+{
+"code": "IPCS7045",
+"deptPrefix": "IPC"
+}
+],
 "code": "IPCS7045",
 "codes": [
 "IPCS7045"
@@ -1881,6 +2824,28 @@
 "hits": 2
 },
 "流體力學": {
+"candidates": [
+{
+"code": "BME3105",
+"deptPrefix": "611"
+},
+{
+"code": "BSE2015",
+"deptPrefix": "602"
+},
+{
+"code": "ESOE2006",
+"deptPrefix": "ESO"
+},
+{
+"code": "EnvE7079",
+"deptPrefix": "541"
+},
+{
+"code": "Phys5015",
+"deptPrefix": "222"
+}
+],
 "code": "",
 "codes": [
 "BME3105",
@@ -1921,18 +2886,26 @@
 "source": "文學院院學士課程清單"
 },
 "海洋元素循環與環境變遷": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "海洋光合作用": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "海洋地質概論": {
+"candidates": [
+{
+"code": "Ocean5001",
+"deptPrefix": "241"
+}
+],
 "code": "Ocean5001",
 "codes": [
 "Ocean5001"
@@ -1943,12 +2916,19 @@
 "hits": 5
 },
 "海洋氣候變遷的觀測": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "海洋科學概論": {
+"candidates": [
+{
+"code": "Ocean5008",
+"deptPrefix": "241"
+}
+],
 "code": "Ocean5008",
 "codes": [
 "Ocean5008"
@@ -1959,30 +2939,69 @@
 "hits": 7
 },
 "海洋與氣候：過去到未來": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "淨零排放路徑的情境探索與政策設計": {
+"candidates": [
+{
+"code": "IPCS5038",
+"deptPrefix": "IPC"
+},
+{
+"code": "IPCS5054",
+"deptPrefix": "IPC"
+}
+],
 "code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"codes": [
+"IPCS5038",
+"IPCS5054"
+],
+"deptPrefixes": [
+"IPC"
+],
+"hits": 2
 },
 "深海生態學": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "演化生物學": {
+"candidates": [
+{
+"code": "ENT5085",
+"deptPrefix": "632"
+},
+{
+"code": "LS5067",
+"deptPrefix": "B21"
+}
+],
 "code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"codes": [
+"ENT5085",
+"LS5067"
+],
+"deptPrefixes": [
+"632",
+"B21"
+],
+"hits": 3
 },
 "演算法": {
+"candidates": [
+{
+"code": "EE4033",
+"deptPrefix": "901"
+}
+],
 "code": "EE4033",
 "codes": [
 "EE4033"
@@ -2004,6 +3023,16 @@
 "source": "文學院院學士課程清單"
 },
 "熱力學": {
+"candidates": [
+{
+"code": "ESOE5159",
+"deptPrefix": "ESO"
+},
+{
+"code": "ME2005",
+"deptPrefix": "502"
+}
+],
 "code": "",
 "codes": [
 "ESOE5159",
@@ -2016,18 +3045,26 @@
 "hits": 7
 },
 "熱質量傳遞上": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "物理冶金上": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "物理化學一": {
+"candidates": [
+{
+"code": "ChemE2005",
+"deptPrefix": "504"
+}
+],
 "code": "ChemE2005",
 "codes": [
 "ChemE2005"
@@ -2038,6 +3075,12 @@
 "hits": 3
 },
 "物理海洋概論": {
+"candidates": [
+{
+"code": "Ocean5037",
+"deptPrefix": "241"
+}
+],
 "code": "Ocean5037",
 "codes": [
 "Ocean5037"
@@ -2048,12 +3091,19 @@
 "hits": 5
 },
 "現代農業體驗": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "環境化學": {
+"candidates": [
+{
+"code": "EnvE7010",
+"deptPrefix": "541"
+}
+],
 "code": "EnvE7010",
 "codes": [
 "EnvE7010"
@@ -2064,6 +3114,12 @@
 "hits": 4
 },
 "環境水文學及實習": {
+"candidates": [
+{
+"code": "Geog5147",
+"deptPrefix": "228"
+}
+],
 "code": "Geog5147",
 "codes": [
 "Geog5147"
@@ -2074,6 +3130,7 @@
 "hits": 3
 },
 "環境污染整治與復育": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
@@ -2091,6 +3148,12 @@
 "source": "文學院院學士課程清單"
 },
 "生地化循環與氣候": {
+"candidates": [
+{
+"code": "AtmSci5058",
+"deptPrefix": "229"
+}
+],
 "code": "AtmSci5058",
 "codes": [
 "AtmSci5058"
@@ -2101,6 +3164,12 @@
 "hits": 3
 },
 "生態學": {
+"candidates": [
+{
+"code": "LS3023",
+"deptPrefix": "B01"
+}
+],
 "code": "LS3023",
 "codes": [
 "LS3023"
@@ -2111,6 +3180,12 @@
 "hits": 4
 },
 "生物化學乙上": {
+"candidates": [
+{
+"code": "BChem3007",
+"deptPrefix": "B46"
+}
+],
 "code": "BChem3007",
 "codes": [
 "BChem3007"
@@ -2121,6 +3196,12 @@
 "hits": 7
 },
 "生物化學乙下": {
+"candidates": [
+{
+"code": "BChem3008",
+"deptPrefix": "B46"
+}
+],
 "code": "BChem3008",
 "codes": [
 "BChem3008"
@@ -2131,18 +3212,44 @@
 "hits": 8
 },
 "生物化學乙（上）": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "BChem3007",
+"deptPrefix": "B46"
+}
+],
+"code": "BChem3007",
+"codes": [
+"BChem3007"
+],
+"deptPrefixes": [
+"B46"
+],
+"hits": 7
 },
 "生物化學乙（下）": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "BChem3008",
+"deptPrefix": "B46"
+}
+],
+"code": "BChem3008",
+"codes": [
+"BChem3008"
+],
+"deptPrefixes": [
+"B46"
+],
+"hits": 8
 },
 "生物地球化學導論": {
+"candidates": [
+{
+"code": "Ocean5045",
+"deptPrefix": "241"
+}
+],
 "code": "Ocean5045",
 "codes": [
 "Ocean5045"
@@ -2153,12 +3260,19 @@
 "hits": 3
 },
 "生物多樣性與保育": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "生物技術核心實驗": {
+"candidates": [
+{
+"code": "Prog5074",
+"deptPrefix": "P05"
+}
+],
 "code": "Prog5074",
 "codes": [
 "Prog5074"
@@ -2169,6 +3283,12 @@
 "hits": 5
 },
 "生物海洋概論": {
+"candidates": [
+{
+"code": "Ocean5129",
+"deptPrefix": "241"
+}
+],
 "code": "Ocean5129",
 "codes": [
 "Ocean5129"
@@ -2179,18 +3299,39 @@
 "hits": 5
 },
 "生物科學繪圖": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "EEB5091",
+"deptPrefix": "B44"
+}
+],
+"code": "EEB5091",
+"codes": [
+"EEB5091"
+],
+"deptPrefixes": [
+"B44"
+],
+"hits": 4
 },
 "生物科技概論": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "生物統計學": {
+"candidates": [
+{
+"code": "LS3022",
+"deptPrefix": "B01"
+},
+{
+"code": "Med2027",
+"deptPrefix": "401"
+}
+],
 "code": "",
 "codes": [
 "LS3022",
@@ -2203,6 +3344,12 @@
 "hits": 9
 },
 "生物醫學材料概論": {
+"candidates": [
+{
+"code": "DBME5001",
+"deptPrefix": "DBM"
+}
+],
 "code": "DBME5001",
 "codes": [
 "DBME5001"
@@ -2213,6 +3360,16 @@
 "hits": 6
 },
 "生理學": {
+"candidates": [
+{
+"code": "EE4042",
+"deptPrefix": "901"
+},
+{
+"code": "Med2014",
+"deptPrefix": "401"
+}
+],
 "code": "",
 "codes": [
 "EE4042",
@@ -2225,6 +3382,12 @@
 "hits": 16
 },
 "產業及競爭分析": {
+"candidates": [
+{
+"code": "Fin5074",
+"deptPrefix": "723"
+}
+],
 "code": "Fin5074",
 "codes": [
 "Fin5074"
@@ -2257,10 +3420,26 @@
 "source": "文學院院學士課程清單"
 },
 "當代社會學理論": {
+"candidates": [
+{
+"code": "Soc3058",
+"deptPrefix": "305"
+},
+{
+"code": "Soc7040",
+"deptPrefix": "325"
+}
+],
 "code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"codes": [
+"Soc3058",
+"Soc7040"
+],
+"deptPrefixes": [
+"305",
+"325"
+],
+"hits": 3
 },
 "知識論": {
 "code": "Phl2063",
@@ -2274,6 +3453,12 @@
 "source": "文學院院學士課程清單"
 },
 "石油及天然氣資源導論": {
+"candidates": [
+{
+"code": "Geo5014",
+"deptPrefix": "224"
+}
+],
 "code": "Geo5014",
 "codes": [
 "Geo5014"
@@ -2284,12 +3469,19 @@
 "hits": 4
 },
 "確信服務與公司治理研討": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "社區組織與社區發展": {
+"candidates": [
+{
+"code": "SW3005",
+"deptPrefix": "310"
+}
+],
 "code": "SW3005",
 "codes": [
 "SW3005"
@@ -2300,6 +3492,12 @@
 "hits": 3
 },
 "社會學甲上": {
+"candidates": [
+{
+"code": "Soc1004",
+"deptPrefix": "305"
+}
+],
 "code": "Soc1004",
 "codes": [
 "Soc1004"
@@ -2310,6 +3508,12 @@
 "hits": 3
 },
 "社會學甲下": {
+"candidates": [
+{
+"code": "Soc1005",
+"deptPrefix": "305"
+}
+],
 "code": "Soc1005",
 "codes": [
 "Soc1005"
@@ -2320,6 +3524,12 @@
 "hits": 3
 },
 "社會工作概論上": {
+"candidates": [
+{
+"code": "SW1004",
+"deptPrefix": "310"
+}
+],
 "code": "SW1004",
 "codes": [
 "SW1004"
@@ -2330,6 +3540,12 @@
 "hits": 4
 },
 "社會工作概論下": {
+"candidates": [
+{
+"code": "SW1005",
+"deptPrefix": "310"
+}
+],
 "code": "SW1005",
 "codes": [
 "SW1005"
@@ -2340,6 +3556,12 @@
 "hits": 6
 },
 "社會心理學": {
+"candidates": [
+{
+"code": "Psy3004",
+"deptPrefix": "207"
+}
+],
 "code": "Psy3004",
 "codes": [
 "Psy3004"
@@ -2350,6 +3572,12 @@
 "hits": 2
 },
 "社會政策與社會立法": {
+"candidates": [
+{
+"code": "SW4001",
+"deptPrefix": "310"
+}
+],
 "code": "SW4001",
 "codes": [
 "SW4001"
@@ -2360,6 +3588,12 @@
 "hits": 3
 },
 "社會研究方法甲上": {
+"candidates": [
+{
+"code": "Soc3048",
+"deptPrefix": "305"
+}
+],
 "code": "Soc3048",
 "codes": [
 "Soc3048"
@@ -2370,6 +3604,12 @@
 "hits": 2
 },
 "社會研究方法甲下": {
+"candidates": [
+{
+"code": "Soc3049",
+"deptPrefix": "305"
+}
+],
 "code": "Soc3049",
 "codes": [
 "Soc3049"
@@ -2380,12 +3620,36 @@
 "hits": 2
 },
 "社會福利概論": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "SW2022",
+"deptPrefix": "310"
+}
+],
+"code": "SW2022",
+"codes": [
+"SW2022"
+],
+"deptPrefixes": [
+"310"
+],
+"hits": 5
 },
 "社會科學研究方法": {
+"candidates": [
+{
+"code": "BICD2039",
+"deptPrefix": "BIC"
+},
+{
+"code": "NtlDev7061",
+"deptPrefix": "341"
+},
+{
+"code": "SW8016",
+"deptPrefix": "330"
+}
+],
 "code": "",
 "codes": [
 "BICD2039",
@@ -2400,6 +3664,16 @@
 "hits": 3
 },
 "社會統計": {
+"candidates": [
+{
+"code": "PS4645",
+"deptPrefix": "302"
+},
+{
+"code": "Soc1028",
+"deptPrefix": "305"
+}
+],
 "code": "",
 "codes": [
 "PS4645",
@@ -2412,10 +3686,20 @@
 "hits": 10
 },
 "社會階層化": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "Soc2069",
+"deptPrefix": "305"
+}
+],
+"code": "Soc2069",
+"codes": [
+"Soc2069"
+],
+"deptPrefixes": [
+"305"
+],
+"hits": 1
 },
 "科學哲學": {
 "code": "Phl4083",
@@ -2429,6 +3713,12 @@
 "source": "文學院院學士課程清單"
 },
 "科技與社會研究": {
+"candidates": [
+{
+"code": "Soc7112",
+"deptPrefix": "325"
+}
+],
 "code": "Soc7112",
 "codes": [
 "Soc7112"
@@ -2439,12 +3729,28 @@
 "hits": 2
 },
 "科技與社會研究一": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "Soc2015",
+"deptPrefix": "305"
+}
+],
+"code": "Soc2015",
+"codes": [
+"Soc2015"
+],
+"deptPrefixes": [
+"305"
+],
+"hits": 2
 },
 "程式與科學計算": {
+"candidates": [
+{
+"code": "AtmSci2010",
+"deptPrefix": "209"
+}
+],
 "code": "AtmSci2010",
 "codes": [
 "AtmSci2010"
@@ -2455,6 +3761,12 @@
 "hits": 2
 },
 "程式設計": {
+"candidates": [
+{
+"code": "IM1003",
+"deptPrefix": "705"
+}
+],
 "code": "IM1003",
 "codes": [
 "IM1003"
@@ -2465,6 +3777,12 @@
 "hits": 2
 },
 "程式設計於地球科學之運用": {
+"candidates": [
+{
+"code": "Geo5101",
+"deptPrefix": "224"
+}
+],
 "code": "Geo5101",
 "codes": [
 "Geo5101"
@@ -2475,6 +3793,12 @@
 "hits": 3
 },
 "穩定同位素地球化學": {
+"candidates": [
+{
+"code": "Ocean7128",
+"deptPrefix": "241"
+}
+],
 "code": "Ocean7128",
 "codes": [
 "Ocean7128"
@@ -2485,6 +3809,12 @@
 "hits": 2
 },
 "管理學": {
+"candidates": [
+{
+"code": "IB2009",
+"deptPrefix": "704"
+}
+],
 "code": "IB2009",
 "codes": [
 "IB2009"
@@ -2495,12 +3825,32 @@
 "hits": 2
 },
 "管理決策會計": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "BA2011",
+"deptPrefix": "701"
+}
+],
+"code": "BA2011",
+"codes": [
+"BA2011"
+],
+"deptPrefixes": [
+"701"
+],
+"hits": 2
 },
 "細胞生物學": {
+"candidates": [
+{
+"code": "BST5024",
+"deptPrefix": "B22"
+},
+{
+"code": "ENT5054",
+"deptPrefix": "632"
+}
+],
 "code": "",
 "codes": [
 "BST5024",
@@ -2513,12 +3863,35 @@
 "hits": 4
 },
 "統計在地球科學的應用": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "統計學": {
+"candidates": [
+{
+"code": "Agron2002",
+"deptPrefix": "601"
+},
+{
+"code": "AniSci2002",
+"deptPrefix": "606"
+},
+{
+"code": "BSE2028",
+"deptPrefix": "602"
+},
+{
+"code": "Forest2031",
+"deptPrefix": "605"
+},
+{
+"code": "MGT2003",
+"deptPrefix": "700"
+}
+],
 "code": "",
 "codes": [
 "Agron2002",
@@ -2537,6 +3910,12 @@
 "hits": 18
 },
 "統計學暨實習": {
+"candidates": [
+{
+"code": "ECON2022",
+"deptPrefix": "ECO"
+}
+],
 "code": "ECON2022",
 "codes": [
 "ECON2022"
@@ -2547,6 +3926,12 @@
 "hits": 7
 },
 "統計學習與深度學習": {
+"candidates": [
+{
+"code": "IM5056",
+"deptPrefix": "725"
+}
+],
 "code": "IM5056",
 "codes": [
 "IM5056"
@@ -2557,6 +3942,12 @@
 "hits": 7
 },
 "統計與大氣科學": {
+"candidates": [
+{
+"code": "AtmSci2019",
+"deptPrefix": "209"
+}
+],
 "code": "AtmSci2019",
 "codes": [
 "AtmSci2019"
@@ -2578,6 +3969,12 @@
 "source": "文學院院學士課程清單"
 },
 "總體經濟學上": {
+"candidates": [
+{
+"code": "ECON2020",
+"deptPrefix": "ECO"
+}
+],
 "code": "ECON2020",
 "codes": [
 "ECON2020"
@@ -2588,6 +3985,12 @@
 "hits": 8
 },
 "總體經濟學下": {
+"candidates": [
+{
+"code": "ECON2021",
+"deptPrefix": "ECO"
+}
+],
 "code": "ECON2021",
 "codes": [
 "ECON2021"
@@ -2598,6 +4001,12 @@
 "hits": 8
 },
 "總體經濟學原理與實習": {
+"candidates": [
+{
+"code": "ECON1021",
+"deptPrefix": "ECO"
+}
+],
 "code": "ECON1021",
 "codes": [
 "ECON1021"
@@ -2608,6 +4017,12 @@
 "hits": 24
 },
 "聯合國永續目標與校園實作": {
+"candidates": [
+{
+"code": "IPCS5071",
+"deptPrefix": "IPC"
+}
+],
 "code": "IPCS5071",
 "codes": [
 "IPCS5071"
@@ -2618,12 +4033,19 @@
 "hits": 1
 },
 "自然史博物館實習": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "臺灣區域海洋學": {
+"candidates": [
+{
+"code": "Ocean5115",
+"deptPrefix": "241"
+}
+],
 "code": "Ocean5115",
 "codes": [
 "Ocean5115"
@@ -2656,6 +4078,7 @@
 "source": "文學院院學士課程清單"
 },
 "臺灣農業": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
@@ -2684,6 +4107,12 @@
 "source": "文學院院學士課程清單"
 },
 "行政學一": {
+"candidates": [
+{
+"code": "PS1021",
+"deptPrefix": "302"
+}
+],
 "code": "PS1021",
 "codes": [
 "PS1021"
@@ -2694,6 +4123,12 @@
 "hits": 8
 },
 "行政學二": {
+"candidates": [
+{
+"code": "PS1022",
+"deptPrefix": "302"
+}
+],
 "code": "PS1022",
 "codes": [
 "PS1022"
@@ -2704,6 +4139,12 @@
 "hits": 8
 },
 "行政法一": {
+"candidates": [
+{
+"code": "PS2301",
+"deptPrefix": "302"
+}
+],
 "code": "PS2301",
 "codes": [
 "PS2301"
@@ -2714,6 +4155,12 @@
 "hits": 2
 },
 "行政法二": {
+"candidates": [
+{
+"code": "PS2302",
+"deptPrefix": "302"
+}
+],
 "code": "PS2302",
 "codes": [
 "PS2302"
@@ -2724,6 +4171,16 @@
 "hits": 2
 },
 "行銷研究": {
+"candidates": [
+{
+"code": "IB3002",
+"deptPrefix": "704"
+},
+{
+"code": "IB7059",
+"deptPrefix": "724"
+}
+],
 "code": "",
 "codes": [
 "IB3002",
@@ -2736,6 +4193,16 @@
 "hits": 3
 },
 "行銷管理": {
+"candidates": [
+{
+"code": "BA3001",
+"deptPrefix": "701"
+},
+{
+"code": "IB7055",
+"deptPrefix": "724"
+}
+],
 "code": "",
 "codes": [
 "BA3001",
@@ -2759,6 +4226,12 @@
 "source": "文學院院學士課程清單"
 },
 "西洋政治哲學一": {
+"candidates": [
+{
+"code": "PS3103",
+"deptPrefix": "302"
+}
+],
 "code": "PS3103",
 "codes": [
 "PS3103"
@@ -2769,6 +4242,12 @@
 "hits": 3
 },
 "西洋政治哲學二": {
+"candidates": [
+{
+"code": "PS3104",
+"deptPrefix": "302"
+}
+],
 "code": "PS3104",
 "codes": [
 "PS3104"
@@ -2779,10 +4258,20 @@
 "hits": 3
 },
 "西洋政治哲學概論": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "PS3201",
+"deptPrefix": "302"
+}
+],
+"code": "PS3201",
+"codes": [
+"PS3201"
+],
+"deptPrefixes": [
+"302"
+],
+"hits": 3
 },
 "西洋文學概論一": {
 "code": "FL1015",
@@ -2796,6 +4285,20 @@
 "source": "文學院院學士課程清單"
 },
 "計算機程式": {
+"candidates": [
+{
+"code": "ChemE1004",
+"deptPrefix": "504"
+},
+{
+"code": "EE1004",
+"deptPrefix": "901"
+},
+{
+"code": "ME2009",
+"deptPrefix": "502"
+}
+],
 "code": "",
 "codes": [
 "ChemE1004",
@@ -2810,6 +4313,20 @@
 "hits": 11
 },
 "計量經濟學一": {
+"candidates": [
+{
+"code": "AGEC5003",
+"deptPrefix": "AGE"
+},
+{
+"code": "ECON5176",
+"deptPrefix": "ECO"
+},
+{
+"code": "Fin8036",
+"deptPrefix": "723"
+}
+],
 "code": "",
 "codes": [
 "AGEC5003",
@@ -2824,6 +4341,16 @@
 "hits": 9
 },
 "計量經濟學二": {
+"candidates": [
+{
+"code": "ECON5164",
+"deptPrefix": "ECO"
+},
+{
+"code": "Fin8037",
+"deptPrefix": "723"
+}
+],
 "code": "",
 "codes": [
 "ECON5164",
@@ -2836,6 +4363,12 @@
 "hits": 6
 },
 "計量經濟學導論暨實習": {
+"candidates": [
+{
+"code": "ECON2023",
+"deptPrefix": "ECO"
+}
+],
 "code": "ECON2023",
 "codes": [
 "ECON2023"
@@ -2857,6 +4390,12 @@
 "source": "文學院院學士課程清單"
 },
 "財務報告分析": {
+"candidates": [
+{
+"code": "Fin3002",
+"deptPrefix": "703"
+}
+],
 "code": "Fin3002",
 "codes": [
 "Fin3002"
@@ -2867,6 +4406,20 @@
 "hits": 2
 },
 "財務管理": {
+"candidates": [
+{
+"code": "ECON5144",
+"deptPrefix": "ECO"
+},
+{
+"code": "Fin7023",
+"deptPrefix": "723"
+},
+{
+"code": "IB7014",
+"deptPrefix": "724"
+}
+],
 "code": "",
 "codes": [
 "ECON5144",
@@ -2881,18 +4434,39 @@
 "hits": 13
 },
 "財務計量": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
 "hits": 0
 },
 "貨幣銀行學甲": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "IB2011",
+"deptPrefix": "704"
+}
+],
+"code": "IB2011",
+"codes": [
+"IB2011"
+],
+"deptPrefixes": [
+"704"
+],
+"hits": 1
 },
 "資料庫管理": {
+"candidates": [
+{
+"code": "BA2004",
+"deptPrefix": "701"
+},
+{
+"code": "IM3008",
+"deptPrefix": "705"
+}
+],
 "code": "",
 "codes": [
 "BA2004",
@@ -2916,6 +4490,12 @@
 "source": "文學院院學士課程清單"
 },
 "資料科學與社會研究": {
+"candidates": [
+{
+"code": "ECON5166",
+"deptPrefix": "ECO"
+}
+],
 "code": "ECON5166",
 "codes": [
 "ECON5166"
@@ -2926,6 +4506,12 @@
 "hits": 4
 },
 "資料科學與社會研究總整課程": {
+"candidates": [
+{
+"code": "ECON5157",
+"deptPrefix": "ECO"
+}
+],
 "code": "ECON5157",
 "codes": [
 "ECON5157"
@@ -2936,6 +4522,12 @@
 "hits": 4
 },
 "資料結構與演算法": {
+"candidates": [
+{
+"code": "CSIE1212",
+"deptPrefix": "CSI"
+}
+],
 "code": "CSIE1212",
 "codes": [
 "CSIE1212"
@@ -2968,6 +4560,12 @@
 "source": "文學院院學士課程清單"
 },
 "資訊科學導論": {
+"candidates": [
+{
+"code": "LIS1008",
+"deptPrefix": "106"
+}
+],
 "code": "LIS1008",
 "codes": [
 "LIS1008"
@@ -2989,6 +4587,12 @@
 "source": "文學院院學士課程清單"
 },
 "資訊組織二": {
+"candidates": [
+{
+"code": "LIS3004",
+"deptPrefix": "106"
+}
+],
 "code": "LIS3004",
 "codes": [
 "LIS3004"
@@ -3021,10 +4625,20 @@
 "source": "文學院院學士課程清單"
 },
 "趨勢締造": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "COSS1007",
+"deptPrefix": "COS"
+}
+],
+"code": "COSS1007",
+"codes": [
+"COSS1007"
+],
+"deptPrefixes": [
+"COS"
+],
+"hits": 3
 },
 "身體與自我意識一": {
 "code": "Phl3809",
@@ -3038,6 +4652,12 @@
 "source": "文學院院學士課程清單"
 },
 "進階社會統計": {
+"candidates": [
+{
+"code": "Soc1029",
+"deptPrefix": "305"
+}
+],
 "code": "Soc1029",
 "codes": [
 "Soc1029"
@@ -3048,6 +4668,20 @@
 "hits": 2
 },
 "遺傳學": {
+"candidates": [
+{
+"code": "ENT2002",
+"deptPrefix": "612"
+},
+{
+"code": "HORT3001",
+"deptPrefix": "HOR"
+},
+{
+"code": "LS2037",
+"deptPrefix": "B01"
+}
+],
 "code": "",
 "codes": [
 "ENT2002",
@@ -3073,6 +4707,12 @@
 "source": "文學院院學士課程清單"
 },
 "醫用高分子": {
+"candidates": [
+{
+"code": "DBME5011",
+"deptPrefix": "DBM"
+}
+],
 "code": "DBME5011",
 "codes": [
 "DBME5011"
@@ -3083,6 +4723,12 @@
 "hits": 4
 },
 "金融機構管理": {
+"candidates": [
+{
+"code": "ECON7952",
+"deptPrefix": "ECO"
+}
+],
 "code": "ECON7952",
 "codes": [
 "ECON7952"
@@ -3093,6 +4739,12 @@
 "hits": 1
 },
 "關鍵區碳循環": {
+"candidates": [
+{
+"code": "Geo5166",
+"deptPrefix": "224"
+}
+],
 "code": "Geo5166",
 "codes": [
 "Geo5166"
@@ -3103,6 +4755,12 @@
 "hits": 3
 },
 "陸地大氣交互作用": {
+"candidates": [
+{
+"code": "AtmSci7066",
+"deptPrefix": "229"
+}
+],
 "code": "AtmSci7066",
 "codes": [
 "AtmSci7066"
@@ -3124,12 +4782,28 @@
 "source": "文學院院學士課程清單"
 },
 "電腦計算基礎": {
-"code": "",
-"codes": [],
-"deptPrefixes": [],
-"hits": 0
+"candidates": [
+{
+"code": "Geo5090",
+"deptPrefix": "224"
+}
+],
+"code": "Geo5090",
+"codes": [
+"Geo5090"
+],
+"deptPrefixes": [
+"224"
+],
+"hits": 2
 },
 "靜力學": {
+"candidates": [
+{
+"code": "ME1005",
+"deptPrefix": "502"
+}
+],
 "code": "ME1005",
 "codes": [
 "ME1005"
@@ -3140,6 +4814,7 @@
 "hits": 4
 },
 "頤賢講座": {
+"candidates": [],
 "code": "",
 "codes": [],
 "deptPrefixes": [],
@@ -3159,6 +4834,9 @@
 },
 "semesters": [
 "115-1",
-"114-2"
+"114-2",
+"114-1",
+"113-2",
+"113-1"
 ]
 }
