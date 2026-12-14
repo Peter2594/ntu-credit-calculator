@@ -20,7 +20,7 @@ export type Requirements = {
   pe?: number
 }
 
-export type ProgramKind = '主修' | '雙主修' | '輔系' | '學程' | '院學士'
+export type ProgramKind = '主修' | '雙主修' | '輔系' | '學程' | '院學士' | '領域專長'
 
 /** 臺灣大學系統的另外兩校，可跨校修讀雙主修與輔系。 */
 export const ALLIANCE_SCHOOLS = ['臺師大', '臺科大'] as const

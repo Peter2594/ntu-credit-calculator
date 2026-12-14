@@ -35,6 +35,7 @@ npm run build      # typecheck + vite build
 | `public/data/college-degrees.json` | `scripts/college-degrees.py` | 八個學院的院學士學位修業辦法 | 修業辦法修正後 |
 | `scripts/college-course-codes.json` | `scripts/college-course-codes.py`、`scripts/liberal-arts-courses.py` | 課程網課名查詢；文學院院學士課程清單 xlsx | 院學士科目名稱異動後 |
 | `scripts/medical-courses.json` | `scripts/medical-courses.py` | 醫學院院學士網站「應修科目」的 C1／C2 清單 | 每學期清單公告後 |
+| `public/data/specializations.json` | `scripts/specializations.py` | 教務處領域專長查詢系統 specom.aca.ntu.edu.tw | 每學期領域專長異動後 |
 | `public/data/alliance-programs.json`（臺科大） | `scripts/alliance-programs.py` | 臺科大教務處註冊組「各系應修科目表」 | 每學年度的科目表公告後 |
 | `public/data/alliance-programs.json`（臺師大） | `scripts/ntnu-structures.py` | 臺師大課架查詢系統的課程架構表 | 每學年度的課架更新後 |
 
@@ -91,8 +92,13 @@ python scripts/college-degrees.py
   所以這些科目以課名比對、不釘課號（工學院 32 門裡 19 門如此）。
   課號只在全校同名課都指向同一門、或本院只有一門非研究所的同名課時才補。
   普通物理學依課程規劃限甲上＋甲下（或乙上）、乙下不認列，本工具分不出版本。
-- **領域專長的課程清單**：各院逐學期公告，法規本身只寫名稱，所以院學士的科目清單只收法規明文列出的。
-  文學院的人類學系、戲劇系完全以領域專長構成，目前沒有科目可比對。
+- **領域專長的併修名額只比對第一門**：287 個領域專長裡有 11 個名額要兩門課併修才算數
+  （如「近現代文學史上＋下」），清單上只放第一門的識別碼，所以只修了其中一門也會顯示已修。
+  選到這類專長時，說明文字會提醒兩門都要修完。
+- **領域專長與院學士的銜接還沒做**：領域專長本身可以單獨加進來試算（287 個、課程清單帶識別碼），
+  但院學士條文裡「至少修畢一個領域專長」「領域專長至少 48 學分」這類要求，
+  還沒有跟已選的領域專長自動勾稽，得自己對照兩邊的數字。
+  文學院的人類學系、戲劇系完全以領域專長構成，院學士清單上仍然沒有科目可比對。
 - **臺師大企管系與表演藝術學系沒有輔系課架**（表藝採甄選制），選單會標示。
 - **院學士科目的課號覆蓋率約六成**：查得到唯一課號的改用課號比對，其餘退回課名比對，
   他系同名課有誤判的可能。

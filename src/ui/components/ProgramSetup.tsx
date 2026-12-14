@@ -4,6 +4,7 @@ import type { Actions, Tab } from '../App'
 import { newId } from '../constants'
 import { OfficialPicker } from './OfficialPicker'
 import { CreditProgramPicker } from './CreditProgramPicker'
+import { SpecializationPicker } from './SpecializationPicker'
 import { CollegeDegreePicker } from './CollegeDegreePicker'
 import { AlliancePicker } from './AlliancePicker'
 import { Info } from './Progress'
@@ -27,7 +28,7 @@ const DETAIL_FIELDS: Field[] = [
 ]
 
 // 依常見程度排序：多數人只設主修，院學士與跨校都是少數
-const KINDS: ProgramKind[] = ['主修', '雙主修', '輔系', '學程', '院學士']
+const KINDS: ProgramKind[] = ['主修', '雙主修', '輔系', '學程', '院學士', '領域專長']
 
 function blankProgram(kind: ProgramKind): Program {
   return { id: newId(), kind, name: '', deptPrefix: '', requirements: {} }
@@ -141,6 +142,8 @@ function ProgramCard({ program, onChange, onDelete }: {
 
       {program.kind === '學程' ? (
         <CreditProgramPicker program={program} onChange={onChange} />
+      ) : program.kind === '領域專長' ? (
+        <SpecializationPicker program={program} onChange={onChange} />
       ) : program.kind === '院學士' ? (
         <CollegeDegreePicker program={program} onChange={onChange} />
       ) : (
@@ -150,7 +153,7 @@ function ProgramCard({ program, onChange, onDelete }: {
         </>
       )}
 
-      {program.kind !== '學程' && (
+      {program.kind !== '學程' && program.kind !== '領域專長' && (
       <details open={!program.source}>
         <summary>{program.source ? '檢視或修改門檻數字' : '或手動填寫門檻'}</summary>
         <div className="stack-sm">

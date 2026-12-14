@@ -331,7 +331,9 @@ function Provenance({ program }: { program: Program }) {
       ? `依 ${source.year} 學年度科目表`
       : source.kind === '學程'
         ? '依學程公告的科目表'
-        : `依 ${source.year} 學年度規定`
+        : source.kind === '領域專長'
+          ? `依領域專長查詢系統${source.year ? `（施行學期 ${source.year}）` : ''}`
+          : `依 ${source.year} 學年度規定`
 
   return (
     <div className="provenance muted">

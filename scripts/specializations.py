@@ -32,34 +32,31 @@ BASE = "https://specom.aca.ntu.edu.tw"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 PAUSE = 0.4
 
-IDENTIFIER = re.compile(r"^[0-9A-Z]{3}\s[0-9A-Z]{5}$")
-CREDITS = re.compile(r"^\d+(?:\.\d+)?$")
-ROW_NO = re.compile(r"^\d{1,3}$")
-# 「以下課程 3 選 1 門」「以下課程三選一」
-CHOICE = re.compile(r"以下課程\s*(\d+)\s*選\s*(\d+)")
+IDENTIFIER = re.compile(r"^[0-9A-Z]{3}\s?[0-9A-Z]{5,6}$")
 TOTAL = re.compile(r"合計\s*(\d+)\s*門課，共\s*([\d.]+)\s*學分")
 PERIOD = re.compile(r"施行學期：\s*(\S+)")
-# 有些課列了替代課程：課名後面標「替代課程」，再用 --> 接替代的那一門。
-# 替代課程不是另一門必修，算學分時只能算一次。
-ALT_MARKER = "替代課程"
-ALT_ARROW = "-->"
 OWNER = re.compile(r"主責單位：\s*(\S+)")
+NAME_HEAD = re.compile(r'<div class="main-title">(.*?)</div>', re.S)
+# 「以下課程 4 選 2 門」就寫在 multirow 裡面
+CHOICE = re.compile(r'card-table-multirow-title zh"[^>]*>\s*以下課程\s*(\d+)\s*選\s*(\d+)')
+
+# 課程資訊表的結構（class 名稱就是語意，比把 HTML 壓成文字可靠得多）：
+#   card-table-row        單獨一門必修，自己佔一個編號
+#   card-table-multirow   一個編號底下有多個選項或替代課程
+#     card-table-row-choose    該編號的可選項
+#     card-table-row-replace   前一個選項的替代課程
+# 一個編號就是一個名額；「N 選 M」代表那個編號要選 M 門。
+BLOCK = re.compile(r'<div class="card-table-(multirow|row)">')
+ROW_CHOOSE = re.compile(r'<div class="card-table-row-choose">(.*?)(?=<div class="card-table-(?:row-choose|replace)"|\Z)', re.S)
+ROW_REPLACE = re.compile(r'<div class="card-table-row-replace">(.*?)(?=<div class="card-table-row-replace"|\Z)', re.S)
+REPLACE_BOX = re.compile(r'<div class="card-table-replace">(.*?)(?=<div class="card-table-row-choose"|\Z)', re.S)
+FIELD = re.compile(r'<div class="card-table-(courseID|name|credit)[^"]*"[^>]*>(.*?)</div>', re.S)
 
 
 def get(path: str) -> str:
     req = urllib.request.Request(BASE + path, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read().decode("utf-8", "replace")
-
-
-def strip_tags(html: str) -> list[str]:
-    """把 HTML 壓成一行一格的文字，表格欄位才好照順序讀。"""
-    html = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", html)
-    html = re.sub(r"(?i)<br\s*/?>|</(td|th|tr|p|div|li|h\d)>", "\n", html)
-    text = re.sub(r"(?s)<[^>]+>", "\n", html)
-    text = (text.replace("&nbsp;", " ").replace("&amp;", "&")
-                .replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", '"'))
-    return [ln.strip() for ln in text.splitlines() if ln.strip()]
 
 
 def list_programs() -> list[str]:
@@ -73,7 +70,7 @@ def list_programs() -> list[str]:
         if not new:
             break
         codes.extend(new)
-        pages = {int(p) for p in re.findall(r"page=(\d+)", html)}
+        pages = {int(x) for x in re.findall(r"page=(\d+)", html)}
         if not pages or page >= max(pages):
             break
         page += 1
@@ -81,90 +78,98 @@ def list_programs() -> list[str]:
     return codes
 
 
+def clean(html: str) -> str:
+    # 課名欄位裡夾著「替代課程」「併修」這些標記元素，去掉才是課名本身
+    html = re.sub(r"(?is)<(script|style|svg)[^>]*>.*?</\1>", " ", html)
+    html = re.sub(r"(?is)<span class=\"alt\".*?</span>", " ", html)
+    html = re.sub(r"(?is)<i class='merge-icon'[^>]*>.*?</i>", " ", html)
+    text = re.sub(r"(?s)<[^>]+>", " ", html)
+    text = (text.replace("&nbsp;", " ").replace("&amp;", "&")
+                .replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", '"'))
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def strip_tags(html: str) -> list[str]:
+    """把 HTML 壓成一行一格的文字，用來讀施行學期、主責單位、合計這些單行資訊。"""
+    html = re.sub(r"(?is)<(script|style|svg)[^>]*>.*?</\1>", " ", html)
+    html = re.sub(r"(?i)<br\s*/?>|</(td|th|tr|p|div|li|h\d)>", "\n", html)
+    text = re.sub(r"(?s)<[^>]+>", "\n", html)
+    text = (text.replace("&nbsp;", " ").replace("&amp;", "&")
+                .replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", '"'))
+    return [ln.strip() for ln in text.splitlines() if ln.strip()]
+
+
+def read_course(block: str) -> dict | None:
+    """從一列裡讀出識別碼、課名、學分。
+
+    有些名額要兩門課併修才算數：識別碼欄用 <br> 隔開兩個識別碼，課名寫成
+    「近現代文學史上(2.00) 併修 近現代文學史下(2.00)」，學分是合併後的。
+    兩門都要修完，所以算「門數」時佔兩門。
+    """
+    raw = {}
+    for kind, value in FIELD.findall(block):
+        raw.setdefault(kind, value)
+    ids = [re.sub(r"\s+", " ", clean(x)).strip()
+           for x in re.split(r"(?i)<br\s*/?>", raw.get("courseID", ""))]
+    ids = [x for x in ids if x and IDENTIFIER.match(x.replace(" ", "") if " " not in x else x)]
+    name = clean(raw.get("name", ""))
+    credit = clean(raw.get("credit", ""))
+    if not ids or not name or not re.match(r"^\d+(?:\.\d+)?$", credit):
+        return None
+    value = float(credit)
+    course = {
+        "identifier": ids[0],
+        "name": re.sub(r"[（(]\s*\d+(?:\.\d+)?\s*[）)]", "", name).strip(),
+        "credits": int(value) if value == int(value) else value,
+    }
+    if len(ids) > 1:
+        course["coRequisites"] = ids[1:]
+    return course
+
+
 def parse_program(code: str, html: str) -> dict | None:
-    """讀課程資訊表：必修課逐列記，選修組記成 {選幾門, 候選課程}。"""
-    lines = strip_tags(html)
+    """讀課程資訊表，輸出每個編號的名額與可選課程。"""
     try:
-        start = next(i for i, ln in enumerate(lines) if ln == "課程識別碼")
-    except StopIteration:
+        body = html[html.index('data-i18n="course-info"'):]
+    except ValueError:
         return None
 
-    name = lines[0] if lines else ""
-    for i, ln in enumerate(lines):
-        if ln.startswith("領域專長資訊") and i + 1 < len(lines):
-            name = lines[i + 1]
-            break
-
+    lines = strip_tags(html)
     joined = "\n".join(lines)
     period = PERIOD.search(joined)
     owner = OWNER.search(joined)
     total = TOTAL.search(joined)
+    head = NAME_HEAD.search(html)
+    name = clean(head.group(1)) if head else (lines[0] if lines else "")
 
-    required: list[dict] = []
-    groups: list[dict] = []
-    pending: dict | None = None
-    row_seen = False
-    is_alt = False
+    # 依 class 切出每個編號的區塊
+    marks = [(m.start(), m.group(1)) for m in BLOCK.finditer(body)]
+    slots: list[dict] = []
+    for idx, (pos, kind) in enumerate(marks):
+        chunk = body[pos:marks[idx + 1][0] if idx + 1 < len(marks) else len(body)]
+        if kind == "row":
+            course = read_course(chunk)
+            if course:
+                slots.append({"choose": 1, "options": [course]})
+            continue
 
-    i = start
-    while i < len(lines):
-        line = lines[i]
-        choice = CHOICE.search(line)
-        if choice:
-            # 前一組結束，開新的一組
-            if pending and pending["courses"]:
-                groups.append(pending)
-            pending = {"choose": int(choice.group(2)), "outOf": int(choice.group(1)), "courses": []}
-            row_seen = False
-            i += 1
-            continue
-        # 選修組裡的候選課之間沒有編號，所以第二個編號出現就表示這一組結束了
-        # （華語教學的「4 選 1 門」是編號 5，編號 6 的專案實作是另一門必修）。
-        if pending and ROW_NO.match(line):
-            if row_seen:
-                if pending["courses"]:
-                    groups.append(pending)
-                pending = None
-            else:
-                row_seen = True
-            i += 1
-            continue
-        if line.startswith("合計"):
-            break
-        if line == ALT_ARROW:
-            is_alt = True
-            i += 1
-            continue
-        if IDENTIFIER.match(line):
-            title, credit = "", ""
-            for nxt in lines[i + 1:i + 6]:
-                if CREDITS.match(nxt):
-                    credit = nxt
-                    break
-                if nxt in (ALT_MARKER, ALT_ARROW):
-                    continue
-                if IDENTIFIER.match(nxt) or ROW_NO.match(nxt) or nxt.startswith(("以下課程", "合計")):
-                    break
-                title += nxt
-            if title and credit:
-                value = float(credit)
-                course = {
-                    "identifier": line,
-                    "name": re.sub(r"\s+", "", title),
-                    "credits": int(value) if value == int(value) else value,
-                }
-                bucket = pending["courses"] if pending else required
-                if is_alt and bucket:
-                    # 替代課程掛在前一門課底下，不佔一個名額
-                    bucket[-1].setdefault("alternatives", []).append(course)
-                else:
-                    bucket.append(course)
-            is_alt = False
-        i += 1
-    if pending and pending["courses"]:
-        groups.append(pending)
+        choice = CHOICE.search(chunk)
+        options: list[dict] = []
+        for opt in ROW_CHOOSE.finditer(chunk):
+            course = read_course(opt.group(1))
+            if not course:
+                continue
+            # 這個選項後面若接著替代課程區塊，裡面每一列都算它的替代
+            box = REPLACE_BOX.search(chunk[opt.end(1):])
+            if box:
+                alts = [a for a in (read_course(r.group(1)) for r in ROW_REPLACE.finditer(box.group(1))) if a]
+                if alts:
+                    course["alternatives"] = alts
+            options.append(course)
+        if options:
+            slots.append({"choose": int(choice.group(2)) if choice else 1, "options": options})
 
-    if not required and not groups:
+    if not slots:
         return None
     return {
         "code": code,
@@ -172,8 +177,7 @@ def parse_program(code: str, html: str) -> dict | None:
         **({"period": period.group(1)} if period else {}),
         **({"owner": owner.group(1)} if owner else {}),
         **({"totalCourses": int(total.group(1)), "totalCredits": float(total.group(2))} if total else {}),
-        "required": required,
-        "groups": groups,
+        "slots": slots,
     }
 
 
@@ -205,7 +209,8 @@ def main():
     with io.open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
 
-    courses = sum(len(p["required"]) + sum(len(g["courses"]) for g in p["groups"]) for p in programs)
+    courses = sum(len(o) + sum(len(c.get("alternatives", [])) for c in o)
+                  for p in programs for s_ in p["slots"] for o in [s_["options"]])
     print(f"\n{len(programs)} 個領域專長、{courses} 筆課程寫進 {OUT}")
     if failed:
         print(f"沒讀到的 {len(failed)} 個：{failed[:10]}", file=sys.stderr)

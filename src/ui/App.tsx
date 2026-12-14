@@ -13,6 +13,7 @@ import { ScheduleView } from './components/ScheduleView'
 import { TrialView } from './components/TrialView'
 import { ProgramSetup } from './components/ProgramSetup'
 import { loadPrograms, refreshCreditPrograms } from './components/CreditProgramPicker'
+import { loadSpecializations, refreshSpecializations } from './components/SpecializationPicker'
 import { loadCollegeDegrees, refreshCollegeDegrees } from './components/CollegeDegreePicker'
 import { loadAlliance, refreshAlliance } from './components/AlliancePicker'
 import { loadYear, refreshMainRules, type OfficialYear } from './officialData'
@@ -64,6 +65,20 @@ export function App() {
       )
       .catch(() => {})
   }, [hasCreditProgram, setState])
+
+  // 已選的領域專長換成最新的課程清單
+  const hasSpecialization = state.programs.some((p) => p.source?.kind === '領域專長')
+  useEffect(() => {
+    if (!hasSpecialization) return
+    loadSpecializations()
+      .then((data) =>
+        setState((s) => {
+          const programs = refreshSpecializations(s.programs, data)
+          return programs ? { programs, courses: reclassifyAll(s.courses, programs) } : s
+        }),
+      )
+      .catch(() => {})
+  }, [hasSpecialization, setState])
 
   // 已選的院學士換成最新的科目表與規定
   const hasCollegeDegree = state.programs.some((p) => p.source?.kind === '院學士')
