@@ -4,7 +4,12 @@ import { repeatedTakes } from './courses.js'
 
 export type GpaScale = 'ntu' | 'us'
 
-/** 台大 4.3 制。美制 4.0 只把 A+ 壓到 4.0，其餘相同。 */
+/**
+ * 台大 4.3 制。美制 4.0 只把 A+ 壓到 4.0，其餘相同。
+ *
+ * 台大《學生成績評量辦法》附表一只有 A+ 到 F 與 X，沒有 D、E；D、E 的點數取自臺師大的
+ * 對照表（D 1.0、E 0.0），因為臺大系統跨校課程會帶他校等第，而臺師大沒有 F。
+ */
 const NTU_POINTS: Record<string, number> = {
   'A+': 4.3, A: 4.0, 'A-': 3.7,
   'B+': 3.3, B: 3.0, 'B-': 2.7,
@@ -12,8 +17,11 @@ const NTU_POINTS: Record<string, number> = {
   D: 1.0, E: 0, F: 0, X: 0,
 }
 
-/** 沒拿到學分的成績。 */
-const NO_CREDIT = new Set(['停修', '不通過', 'E', 'F', 'X'])
+/**
+ * 沒拿到學分的成績。
+ * 台大、臺師大、臺科大的大學部及格標準都是 C-，所以 D 與 E 都在及格線以下。
+ */
+const NO_CREDIT = new Set(['停修', '不通過', 'D', 'E', 'F', 'X'])
 
 /** 等第成績的點數；通過、停修、抵免等不列入計分的回傳 null。 */
 export function gradePoint(grade: string | undefined, scale: GpaScale): number | null {

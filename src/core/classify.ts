@@ -36,11 +36,12 @@ export function freshmanKind(course: ParsedCourse): 'seminar' | 'lecture' | unde
 }
 /**
  * 不及格沒有拿到學分。
- * 台大的等第只有 A+ 到 F（學士班及格線 C-），沒有 D、E；
- * E 來自臺大系統跨校課程（臺師大 E 是 1–49 分），是不及格。
- * D 的語意兩校不同（臺師大 50–59 不及格），成績單上怎麼記還沒確認，所以先沿用舊行為當及格。
+ *
+ * 台大的等第只有 A+ 到 F 與 X（《學生成績評量辦法》附表一），沒有 D、E。
+ * D、E 來自臺大系統跨校課程：臺師大沒有 F，不及格記成 D（50–59）或 E（1–49）。
+ * 台大、臺師大、臺科大的大學部及格標準都是 C-，所以 D 與 E 都不及格。
  */
-const FAILED = new Set(['F', 'X', 'E', '不通過'])
+const FAILED = new Set(['F', 'X', 'D', 'E', '不通過'])
 
 /** 學程的本系前綴，可用逗號列出多個（系與所常分屬不同前綴）。 */
 export function deptPrefixesOf(program: Program): string[] {

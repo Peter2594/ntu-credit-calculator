@@ -7,6 +7,7 @@
 執行：PYTHONIOENCODING=utf-8 python scripts/college-degrees.py
 """
 import json
+import re
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -54,13 +55,24 @@ COLLEGE_PREFIX = {
 }
 
 
+# 課號的數字部分 5000 以上是研究所課程。院學士是學士學位，同名多課要消解時
+# 不能挑研究所的那一門：工學院「流體力學」全校有五個同名課，唯一前綴 5 開頭的是
+# 環工所 EnvE7079，那學期機械系剛好沒開同名課，結果大學部必修被釘到研究所課。
+GRADUATE_LEVEL = re.compile(r"^[A-Za-z&]+([5-9]\d{3})")
+
+
+def is_graduate(code):
+    return bool(GRADUATE_LEVEL.match(code))
+
+
 def resolve_by_college(entry, college_code):
-    """同名多課時，挑本院開的那一門；本院只有一門符合才算數。"""
+    """同名多課時，挑本院開的那一門；本院只有一門符合、且不是研究所課才算數。"""
     want = COLLEGE_PREFIX.get(college_code)
     candidates = (entry or {}).get("candidates") or []
     if not want or len(candidates) < 2:
         return None
-    mine = {c["code"] for c in candidates if c["deptPrefix"].startswith(want)}
+    mine = {c["code"] for c in candidates
+            if c["deptPrefix"].startswith(want) and not is_graduate(c["code"])}
     return mine.pop() if len(mine) == 1 else None
 
 
@@ -344,7 +356,10 @@ degree(
     "甲、乙兩組擇一）；院自訂或指定選修 8 學分（院內選修 3、院外選修 5）；領域專長至少 48 學分，"
     "分屬人因工程、次世代製造、多尺度力學機電、智慧工程、海陸工程、先進化材六大工程主題，"
     "須選修二至三項主題並完整修讀所選主題中至少一項領域專長，所屬學系的領域專長至多採計一項，"
-    "且須修習完整的領域專長所含課程始得採計。",
+    "且須修習完整的領域專長所含課程始得採計。"
+    "工程數學、材料力學、專題研究這類必修，法規只寫課名、沒寫是哪個系開的，所以本工具以課名比對；"
+    "依修業辦法，應修科目與學系課程名稱相同或高度相似時，須經院學士學位審查小組檢視課綱後決定是否充抵。"
+    "院基礎必修的普通物理學依課程規劃限甲上＋甲下（或乙上），乙下不認列，本工具分不出來。",
     ENG_GROUPS, ENG_COURSES,
     {"total": 128, "common": 24, "major": 48, "elective": 56},
     group_rules=ENG_RULES,

@@ -12,8 +12,9 @@ function classifyAll(course: Course, programs: Program[], context: ClassifyConte
   return programs.reduce((acc, p) => applyClassification(acc, p, context), course)
 }
 
-/** 及格與否的單一判準；E 是跨校課程的不及格等第，見 classify.ts 的 FAILED。 */
-const passed = (grade?: string) => !!grade && !['停修', 'F', 'X', 'E', '不通過'].includes(grade)
+/** 及格與否的單一判準；D、E 是跨校課程的不及格等第，見 classify.ts 的 FAILED。 */
+const passed = (grade?: string) =>
+  !!grade && !['停修', 'F', 'X', 'D', 'E', '不通過'].includes(grade)
 const UPPER = /(?:[(（]上[)）]|上)$/
 const LOWER = /(?:[(（]下[)）]|下)$/
 

@@ -380,10 +380,11 @@ describe('課名的異體字與全半形', () => {
   })
 })
 
-describe('E 等第', () => {
-  it('不計入畢業學分，與 GPA 的零學分一致', () => {
-    // 台大沒有 E；E 來自跨校課程（臺師大 E 是 1–49 分），不及格
-    expect(classify(course({ name: '某課', identifier: 'TA01UG004', credits: 3, grade: 'E' }), program))
+describe('跨校的 D、E 等第', () => {
+  // 台大沒有 D、E；臺師大沒有 F，不及格記成 D（50–59）或 E（1–49）。
+  // 三校的大學部及格標準都是 C-，所以兩者都不計入學分。
+  it.each(['D', 'E'])('%s 不計入畢業學分，與 GPA 的零學分一致', (grade) => {
+    expect(classify(course({ name: '某課', identifier: 'TA01UG004', credits: 3, grade }), program))
       .toBe('不計入')
   })
 })
