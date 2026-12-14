@@ -34,6 +34,7 @@ npm run build      # typecheck + vite build
 | `public/data/programs.json` | `scripts/programs-data.py` | 各學分學程公告的科目表 | 學程新增、停招或科目表改版 |
 | `public/data/college-degrees.json` | `scripts/college-degrees.py` | 八個學院的院學士學位修業辦法 | 修業辦法修正後 |
 | `scripts/college-course-codes.json` | `scripts/college-course-codes.py`、`scripts/liberal-arts-courses.py` | 課程網課名查詢；文學院院學士課程清單 xlsx | 院學士科目名稱異動後 |
+| `scripts/medical-courses.json` | `scripts/medical-courses.py` | 醫學院院學士網站「應修科目」的 C1／C2 清單 | 每學期清單公告後 |
 | `public/data/alliance-programs.json`（臺科大） | `scripts/alliance-programs.py` | 臺科大教務處註冊組「各系應修科目表」 | 每學年度的科目表公告後 |
 | `public/data/alliance-programs.json`（臺師大） | `scripts/ntnu-structures.py` | 臺師大課架查詢系統的課程架構表 | 每學年度的課架更新後 |
 
@@ -52,8 +53,13 @@ python scripts/ntnu-structures.py <臺師大課架 PDF 資料夾> 115
 ```
 python scripts/college-course-codes.py
 python scripts/liberal-arts-courses.py "115-1文學院院學士學位課程清單.xlsx"
+python scripts/medical-courses.py
 python scripts/college-degrees.py
 ```
+
+`medical-courses.py` 會上網抓醫學院院學士網站的 PDF。沒跑過也不會壞，
+`college-degrees.py` 會退回只算總學分與共同必修的單一醫學院條目。
+新學期的清單換檔名時要改 `C1_FILES` 與 `C2_FILE`（網址在「應修科目」頁面）。
 
 ### 臺師大課架要手動下載
 
@@ -74,9 +80,12 @@ python scripts/college-degrees.py
 
 ## 已知限制
 
-- **醫學院院學士沒有固定科目表**：依修業辦法第三條，基礎醫學與非臨床專業科目由學生所屬學系認定，
-  所以工具只算總學分與共同必修及通識。醫學院網站（www.mc.ntu.edu.tw）長期連線被拒，
-  現有條文取自教務處公開的 111 學年度第 2 學期第 2 次教務會議紀錄附件。
+- **醫學院院學士的科目表逐系公告**：依修業辦法第三條，基礎醫學與非臨床專業科目由學生所屬學系認定，
+  所以選單拆成六個「醫學院（原○○系）」，各帶自己的 C1（限原學系學生修課）與全院共用的 C2（可跨系修）。
+  清單取自院學士網站「應修科目」頁的 114 學年度第 1 學期 PDF，帶課程識別碼，比其他學院的科目表精確。
+  要注意三件事：清單是「可列入畢業資格之科目」而不是每門都必修（所以當成選單計算）；
+  修課還要照該學期課程時間表所列的課號與班次，否則學分不承認；領域專長那一項工具沒有計算。
+  醫學院網站首頁會擋非瀏覽器的請求（403），但 `files/` 底下的 PDF 抓得到。
 - **領域專長的課程清單**：各院逐學期公告，法規本身只寫名稱，所以院學士的科目清單只收法規明文列出的。
   文學院的人類學系、戲劇系完全以領域專長構成，目前沒有科目可比對。
 - **臺師大企管系與表演藝術學系沒有輔系課架**（表藝採甄選制），選單會標示。

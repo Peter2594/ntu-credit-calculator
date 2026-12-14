@@ -12,7 +12,8 @@ export type CollegeDegree = {
   rules: string
   requirements: Requirements
   groups: NonNullable<Program['requiredGroups']>
-  courses: { name: string; credits: number; group: string; code?: string }[]
+  /** identifier 只有醫學院有：院學士網頁公告的清單帶課程識別碼，比課名精確 */
+  courses: { name: string; credits: number; group: string; code?: string; identifier?: string }[]
   /** 修業辦法自訂的通識領域限制（如管院限 A1–A4、A7、A8 中三個領域） */
   genEdDomains?: string[]
   /** 法規本身就沒有固定科目表（醫學院交由各系認定），不是資料還沒整理 */
@@ -46,11 +47,11 @@ export function loadCollegeDegrees(): Promise<CollegeDegree[]> {
 function toRequired(c: CollegeDegree['courses'][number]): RequiredCourse {
   return {
     code: c.code ?? '',
-    identifier: '',
+    identifier: c.identifier ?? '',
     name: c.name,
     credits: c.credits,
     group: c.group,
-    scope: c.code ? '限本系課程' : '不限本院(系)課程',
+    scope: c.code || c.identifier ? '限本系課程' : '不限本院(系)課程',
   }
 }
 

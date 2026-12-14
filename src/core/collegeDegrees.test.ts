@@ -16,7 +16,7 @@ type Degree = {
   rules: string
   requirements: Requirements
   groups: Group[]
-  courses: { name: string; credits: number; group: string; code?: string }[]
+  courses: { name: string; credits: number; group: string; code?: string; identifier?: string }[]
   genEdDomains?: string[]
 }
 
@@ -26,9 +26,26 @@ const { degrees } = JSON.parse(
 
 describe('院學士資料', () => {
   it('八個設有院學士的學院都在', () => {
-    expect(degrees.map((d) => d.college).sort()).toEqual(
+    // 醫學院的科目表逐系公告（修業辦法第三條交各系認定），所以拆成「醫學院（原○○系）」多筆
+    const colleges = [...new Set(degrees.map((d) => d.college.replace(/（原.+）$/, '')))]
+    expect(colleges.sort()).toEqual(
       ['工學院', '文學院', '生命科學院', '生物資源暨農學院', '理學院', '社會科學院', '管理學院', '醫學院'].sort(),
     )
+  })
+
+  it('醫學院六個原學系各有一筆，都帶 C1 與共用的 C2', () => {
+    const med = degrees.filter((d) => d.college.startsWith('醫學院'))
+    expect(med.map((d) => d.college.replace(/^醫學院（原|）$/g, '')).sort()).toEqual(
+      ['牙醫學系', '職能治療學系', '藥學系', '護理學系', '醫學檢驗暨生物技術學系', '醫學系'].sort(),
+    )
+    for (const d of med) {
+      const c1 = d.courses.filter((c) => c.group.includes('C1'))
+      const c2 = d.courses.filter((c) => c.group.includes('C2'))
+      expect(c1.length).toBeGreaterThan(0)
+      expect(c2.length).toBe(13)
+      // 院學士網頁的清單帶課程識別碼，所以每門都該對得到確切的課
+      for (const c of d.courses) expect(c.identifier).toMatch(/^[0-9A-Z]{3} [0-9A-Z]{5}$/)
+    }
   })
 
   it('代碼不重複', () => {
@@ -65,10 +82,17 @@ describe('院學士資料', () => {
   })
 
   it('有課號的科目夠多，不然等於沒補', () => {
-    const all = degrees.flatMap((d) => d.courses)
+    // 醫學院的清單本來就帶識別碼，不靠課程網查課號，分開計算才看得出查詢有沒有壞
+    const all = degrees.filter((d) => !d.college.startsWith('醫學院')).flatMap((d) => d.courses)
     const withCode = all.filter((c) => c.code)
     // 目前 72%；往前翻學期、試異體字、用學院消解同名多課之後的水準，掉下來代表查詢壞了
     expect(withCode.length / all.length).toBeGreaterThan(0.65)
+  })
+
+  it('每門課都對得到確切的課，不然就只能靠課名', () => {
+    const all = degrees.flatMap((d) => d.courses)
+    const exact = all.filter((c) => c.code || c.identifier)
+    expect(exact.length / all.length).toBeGreaterThan(0.75)
   })
 
   it('沒有把聯絡人信箱之類的個資抄進公開資料', () => {

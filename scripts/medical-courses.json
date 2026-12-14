@@ -1,0 +1,750 @@
+{
+"c1": {
+"牙醫學系": [
+{
+"credits": 4,
+"identifier": "401 40311",
+"name": "病理學乙及實驗上"
+},
+{
+"credits": 2,
+"identifier": "403 30010",
+"name": "藥理學一"
+},
+{
+"credits": 1,
+"identifier": "402 57100",
+"name": "牙科法醫學"
+},
+{
+"credits": 1,
+"identifier": "402 56510",
+"name": "醫學倫理學"
+},
+{
+"credits": 1,
+"identifier": "402 40000",
+"name": "牙醫學研究專題報告"
+},
+{
+"credits": 3,
+"identifier": "401 40312",
+"name": "病理學乙及實驗下"
+},
+{
+"credits": 2,
+"identifier": "403 30020",
+"name": "藥理學二"
+},
+{
+"credits": 1,
+"identifier": "402 40900",
+"name": "牙科藥理學"
+},
+{
+"credits": 2,
+"identifier": "402 58100",
+"name": "口腔植體學"
+},
+{
+"credits": 1,
+"identifier": "402 59900",
+"name": "咀嚼機能障礙與口顏面疼痛學"
+}
+],
+"職能治療學系": [
+{
+"credits": 2,
+"identifier": "401 336B0",
+"name": "精神科學乙"
+},
+{
+"credits": 2,
+"identifier": "401 396B0",
+"name": "內科學乙"
+},
+{
+"credits": 2,
+"identifier": "409 30120",
+"name": "生理職能治療"
+},
+{
+"credits": 1,
+"identifier": "409 30130",
+"name": "生理職能治療實習"
+},
+{
+"credits": 2,
+"identifier": "409 30230",
+"name": "兒童職能治療"
+},
+{
+"credits": 1,
+"identifier": "409 30330",
+"name": "兒童職能治療實習"
+},
+{
+"credits": 2,
+"identifier": "409 30420",
+"name": "心理職能治療"
+},
+{
+"credits": 1,
+"identifier": "409 30430",
+"name": "心理職能治療實習"
+},
+{
+"credits": 1,
+"identifier": "409 30500",
+"name": "職能治療管理學"
+},
+{
+"credits": 1,
+"identifier": "409 30740",
+"name": "社區職能治療"
+},
+{
+"credits": 1,
+"identifier": "409 30750",
+"name": "社區職能治療實習"
+},
+{
+"credits": 1,
+"identifier": "409 30800",
+"name": "就學與就業之職能治療"
+},
+{
+"credits": 1,
+"identifier": "409 30810",
+"name": "就學與就業之職能治療實習"
+},
+{
+"credits": 2,
+"identifier": "409 31100",
+"name": "骨科職能治療"
+},
+{
+"credits": 1,
+"identifier": "409 37020",
+"name": "日常生活訓練與輔具應用"
+},
+{
+"credits": 1,
+"identifier": "409 37120",
+"name": "日常生活訓練與輔具應用實習"
+},
+{
+"credits": 1,
+"identifier": "409 37500",
+"name": "職能治療倫理學"
+},
+{
+"credits": 2,
+"identifier": "409 28400",
+"name": "人際關係導論:理論與實務"
+},
+{
+"credits": 2,
+"identifier": "429 U0490",
+"name": "職能治療人工智慧應用入門"
+},
+{
+"credits": 2,
+"identifier": "429 U0520",
+"name": "職能治療研究設計與實務"
+},
+{
+"credits": 1,
+"identifier": "429 U0610",
+"name": "職能治療專題研究一"
+},
+{
+"credits": 2,
+"identifier": "401 38200",
+"name": "病理學"
+},
+{
+"credits": 1,
+"identifier": "408 31700",
+"name": "復健學"
+},
+{
+"credits": 4,
+"identifier": "409 40330",
+"name": "學士論文"
+},
+{
+"credits": 3,
+"identifier": "429 U0110",
+"name": "MATLAB程式設計與應用"
+},
+{
+"credits": 2,
+"identifier": "429 U0370",
+"name": "職能治療於精神照護機構規劃與實務"
+},
+{
+"credits": 2,
+"identifier": "429 U0510",
+"name": "職能治療與視能復健"
+},
+{
+"credits": 1,
+"identifier": "429 U0630",
+"name": "職能治療專題研究三"
+},
+{
+"credits": 3,
+"identifier": "528 U0070",
+"name": "人體神經肌肉骨骼生物力學"
+},
+{
+"credits": 2,
+"identifier": "801 18000",
+"name": "公共衛生學"
+},
+{
+"credits": 3,
+"identifier": "429 U0410",
+"name": "社區職能治療專題"
+},
+{
+"credits": 3,
+"identifier": "528 U0920",
+"name": "人體動作與力學分析"
+},
+{
+"credits": 2,
+"identifier": "405 52700",
+"name": "醫學與人文"
+},
+{
+"credits": 2,
+"identifier": "429 U0450",
+"name": "職能治療在心理衛生與自殺防治之運用"
+},
+{
+"credits": 1,
+"identifier": "401 32700",
+"name": "醫學心理學"
+},
+{
+"credits": 2,
+"identifier": "408 21500",
+"name": "生物力學"
+},
+{
+"credits": 1,
+"identifier": "429 U0570",
+"name": "職能科學"
+},
+{
+"credits": 3,
+"identifier": "429 U0590",
+"name": "樂齡生活模具設計與應用"
+},
+{
+"credits": 1,
+"identifier": "429 U0620",
+"name": "職能治療專題研究二"
+},
+{
+"credits": 1,
+"identifier": "429 U0640",
+"name": "職能治療專題研究四"
+},
+{
+"credits": 2,
+"identifier": "429 U0680",
+"name": "人體動作分析概論"
+},
+{
+"credits": 2,
+"identifier": "409 32010",
+"name": "手傷職能治療"
+},
+{
+"credits": 2,
+"identifier": "429 U0150",
+"name": "進階兒童動作發展之評估與治療專題"
+},
+{
+"credits": 1,
+"identifier": "429 U0330",
+"name": "職能治療與用餐介入"
+},
+{
+"credits": 1,
+"identifier": "409 41800",
+"name": "職能治療研究職涯探索"
+},
+{
+"credits": 3,
+"identifier": "429 U0470",
+"name": "職能治療應用統計學"
+},
+{
+"credits": 2,
+"identifier": "429 U0480",
+"name": "書寫表現之評估、治療與應用"
+},
+{
+"credits": 1,
+"identifier": "429 U0650",
+"name": "應用生命動力顱薦治療於職能治療"
+},
+{
+"credits": 1,
+"identifier": "429 U0660",
+"name": "應用生命動力顱薦治療於職能治療實習"
+},
+{
+"credits": 1,
+"identifier": "409 33010",
+"name": "動作發展障礙者的職能治療"
+},
+{
+"credits": 1,
+"identifier": "409 33020",
+"name": "動作發展障礙者的職能治療實習"
+},
+{
+"credits": 3,
+"identifier": "409 32500",
+"name": "遊戲與治療介入"
+},
+{
+"credits": 1,
+"identifier": "429 U0440",
+"name": "職能治療常見統計入門"
+},
+{
+"credits": 2,
+"identifier": "429 U0670",
+"name": "生理職能治療專題"
+},
+{
+"credits": 3,
+"identifier": "429 U0430",
+"name": "社區兒童職能治療專題"
+}
+],
+"藥學系": [
+{
+"credits": 2,
+"identifier": "403 43110",
+"name": "藥物分析(一)"
+},
+{
+"credits": 2,
+"identifier": "403 44800",
+"name": "藥學倫理學"
+},
+{
+"credits": 2,
+"identifier": "403 45000",
+"name": "藥事行政及法規"
+}
+],
+"護理學系": [
+{
+"credits": 2,
+"identifier": "406 22800",
+"name": "營養學"
+},
+{
+"credits": 1,
+"identifier": "426 M4380",
+"name": "量性資料分析與判讀"
+},
+{
+"credits": 1,
+"identifier": "426 U1400",
+"name": "健康福祉與智慧照護管理"
+},
+{
+"credits": 1,
+"identifier": "426 U1500",
+"name": "創新設計與研發"
+},
+{
+"credits": 1,
+"identifier": "426 U1600",
+"name": "健康資料收集方法與技術"
+},
+{
+"credits": 1,
+"identifier": "426 U1700",
+"name": "醫療與健康資訊管理系統設計"
+},
+{
+"credits": 1,
+"identifier": "426 U1800",
+"name": "健康促進與輔助療法之應用專題"
+},
+{
+"credits": 1,
+"identifier": "426 U1900",
+"name": "資通訊於全人照護之運用"
+},
+{
+"credits": 2,
+"identifier": "426 U2100",
+"name": "智能裝置設計與實作"
+},
+{
+"credits": 1,
+"identifier": "406 22600",
+"name": "身體檢查與評估"
+},
+{
+"credits": 1,
+"identifier": "406 22610",
+"name": "身體檢查與評估實習"
+},
+{
+"credits": 3,
+"identifier": "406 30430",
+"name": "內外科護理學一"
+},
+{
+"credits": 3,
+"identifier": "406 31210",
+"name": "兒科護理學"
+},
+{
+"credits": 3,
+"identifier": "406 42000",
+"name": "精神衛生護理學"
+},
+{
+"credits": 2,
+"identifier": "406 46300",
+"name": "護理研究概論"
+},
+{
+"credits": 3,
+"identifier": "406 41900",
+"name": "社區衛生護理學"
+},
+{
+"credits": 2,
+"identifier": "426 U0200",
+"name": "安寧緩和護理學"
+},
+{
+"credits": 2,
+"identifier": "426 U0400",
+"name": "支持性腫瘤學概論"
+},
+{
+"credits": 2,
+"identifier": "426 U0600",
+"name": "泛文化國際護理交流"
+},
+{
+"credits": 1,
+"identifier": "426 U0700",
+"name": "智能裝置設計之臨床應用"
+},
+{
+"credits": 1,
+"identifier": "426 U0800",
+"name": "智慧科技與健康生活應用"
+},
+{
+"credits": 1,
+"identifier": "426 U2200",
+"name": "服務導向研發之體驗"
+},
+{
+"credits": 1,
+"identifier": "426 U2300",
+"name": "創新產業與智慧照護應用"
+},
+{
+"credits": 3,
+"identifier": "406 30450",
+"name": "內外科護理學二"
+},
+{
+"credits": 3,
+"identifier": "406 31010",
+"name": "產科護理學"
+},
+{
+"credits": 1,
+"identifier": "406 40700",
+"name": "護理專業問題研討"
+},
+{
+"credits": 2,
+"identifier": "406 41310",
+"name": "護理行政概論"
+}
+],
+"醫學檢驗暨生物技術學系": [
+{
+"credits": 3,
+"identifier": "401 26300",
+"name": "生物統計學"
+},
+{
+"credits": 2,
+"identifier": "401 38200",
+"name": "病理學"
+},
+{
+"credits": 1,
+"identifier": "404 31300",
+"name": "臨床鏡檢學"
+},
+{
+"credits": 1,
+"identifier": "404 31400",
+"name": "臨床鏡檢學實驗"
+},
+{
+"credits": 1,
+"identifier": "404 34100",
+"name": "儀器分析"
+},
+{
+"credits": 2,
+"identifier": "404 36351",
+"name": "血液學與臨床血液學上"
+},
+{
+"credits": 3,
+"identifier": "404 36362",
+"name": "血液學與臨床血液學下"
+},
+{
+"credits": 1,
+"identifier": "404 36431",
+"name": "血液學實驗上"
+},
+{
+"credits": 1,
+"identifier": "404 36432",
+"name": "血液學實驗下"
+},
+{
+"credits": 2,
+"identifier": "404 38410",
+"name": "組織及病理切片技術實驗"
+},
+{
+"credits": 3,
+"identifier": "404 39310",
+"name": "分子生物學"
+},
+{
+"credits": 2,
+"identifier": "404 42210",
+"name": "臨床生理學"
+},
+{
+"credits": 2,
+"identifier": "404 43300",
+"name": "臨床生化學"
+},
+{
+"credits": 2,
+"identifier": "404 43630",
+"name": "臨床生化及分子檢驗實驗"
+},
+{
+"credits": 2,
+"identifier": "404 44710",
+"name": "臨床細菌及黴菌學"
+},
+{
+"credits": 2,
+"identifier": "404 44940",
+"name": "臨床微生物檢驗及生物技術實"
+},
+{
+"credits": 1,
+"identifier": "404 45300",
+"name": "臨床血清免疫學"
+},
+{
+"credits": 1,
+"identifier": "404 46600",
+"name": "血庫學"
+},
+{
+"credits": 1,
+"identifier": "404 47500",
+"name": "臨床病毒學"
+},
+{
+"credits": 1,
+"identifier": "424 U1131",
+"name": "醫學分子檢驗學上"
+},
+{
+"credits": 1,
+"identifier": "424 U1132",
+"name": "醫學分子檢驗學下"
+}
+],
+"醫學系": [
+{
+"credits": 5,
+"identifier": "401 40211",
+"name": "病理學甲及實驗上"
+},
+{
+"credits": 4,
+"identifier": "401 40212",
+"name": "病理學甲及實驗下"
+},
+{
+"credits": 2,
+"identifier": "401 44111",
+"name": "藥理學上"
+},
+{
+"credits": 2,
+"identifier": "401 44112",
+"name": "藥理學下"
+},
+{
+"credits": 2,
+"identifier": "401 44200",
+"name": "藥理學實驗"
+},
+{
+"credits": 5,
+"identifier": "401 40740",
+"name": "臨床醫學總論(I)"
+},
+{
+"credits": 4,
+"identifier": "401 40750",
+"name": "臨床醫學總論(II)"
+},
+{
+"credits": 2,
+"identifier": "401 40760",
+"name": "臨床醫學總論(III)"
+},
+{
+"credits": 1,
+"identifier": "401 48701",
+"name": "檢驗醫學上"
+},
+{
+"credits": 1,
+"identifier": "401 48702",
+"name": "檢驗醫學下"
+},
+{
+"credits": 2,
+"identifier": "401 40621",
+"name": "病理、藥理小組討論上"
+},
+{
+"credits": 2,
+"identifier": "401 40622",
+"name": "病理、藥理小組討論下"
+},
+{
+"credits": 2,
+"identifier": "401 90040",
+"name": "環境及職業疾病概論"
+},
+{
+"credits": 2,
+"identifier": "401 U0730",
+"name": "健康決策管理與分析"
+},
+{
+"credits": 1,
+"identifier": "401 20000",
+"name": "醫學資源利用實習一"
+},
+{
+"credits": 2,
+"identifier": "401 20010",
+"name": "醫學資源利用實習二"
+},
+{
+"credits": 3,
+"identifier": "401 60000",
+"name": "醫學士論文"
+}
+]
+},
+"c2": [
+{
+"credits": 3,
+"identifier": "404 39310",
+"name": "分子生物學"
+},
+{
+"credits": 1,
+"identifier": "404 49000",
+"name": "實驗室安全衛生"
+},
+{
+"credits": 4,
+"identifier": "404 21000",
+"name": "生物化學"
+},
+{
+"credits": 2,
+"identifier": "404 40200",
+"name": "醫學檢驗小班教學"
+},
+{
+"credits": 1,
+"identifier": "424 M7000",
+"name": "生物晶片"
+},
+{
+"credits": 2,
+"identifier": "424 U2100",
+"name": "細胞生物學"
+},
+{
+"credits": 2,
+"identifier": "424 U5110",
+"name": "醫學實驗室實務與認證"
+},
+{
+"credits": 1,
+"identifier": "404 10300",
+"name": "專題研究一"
+},
+{
+"credits": 1,
+"identifier": "404 10310",
+"name": "專題研究二"
+},
+{
+"credits": 1,
+"identifier": "424 U1140",
+"name": "醫學檢驗跨科系小班教學"
+},
+{
+"credits": 2,
+"identifier": "424 U5100",
+"name": "生物科技管理"
+},
+{
+"credits": 1,
+"identifier": "424 U1131",
+"name": "醫學分子檢驗學上"
+},
+{
+"credits": 1,
+"identifier": "424 U1132",
+"name": "醫學分子檢驗學下"
+}
+],
+"source": "臺大醫學院院學士學位網站「應修科目」",
+"year": "114 學年度第 1 學期"
+}

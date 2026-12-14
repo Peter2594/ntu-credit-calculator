@@ -22,6 +22,14 @@ if os.path.exists(_codes_path):
         CODES = json.load(_f).get("courses", {})
 
 
+# 醫學院的科目表由 medical-courses.py 先抓下來（逐系公告，且有課程識別碼）
+MEDICAL = {}
+_med_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "medical-courses.json")
+if os.path.exists(_med_path):
+    with open(_med_path, encoding="utf-8") as _f:
+        MEDICAL = json.load(_f)
+
+
 def c(name, credits, group):
     entry = {"name": name, "credits": credits, "group": group}
     code = (CODES.get(name) or {}).get("code")
@@ -255,20 +263,51 @@ degree(
 )
 
 # ---------------------------------------------------------------- 醫學院
-degree(
-    "CMED", "醫學院", "醫學院院學士學位", 128, "112.06.21",
+# 修業辦法第三條把基礎醫學與非臨床專業科目交給「學生所屬學系」認定，所以科目表是逐系公告的：
+# C1 限原學系學生修課（六個學系各一份），C2 全院院學士可跨系修。
+# 下拉選單因此拆成六個「醫學院（原○○系）」，各帶自己的 C1 加共用的 C2。
+MED_C1_LABEL = "系認定修習科目 C1（限原{dept}學生修課）"
+MED_C2_LABEL = "系認定修習科目 C2（可跨學系修課）"
+MED_RULES = (
     "應修至少 128 學分。依修業辦法第三條，應修科目為：共同必修及通識科目 24 學分；"
     "學生所屬學系認定必修之基礎醫學科目；學生所屬學系認定必修之非臨床專業科目；"
     "以及至少一門領域專長、學分學程或跨域專長，或修畢至少 12 學分之領域專長、跨域專長（限 Level 3 以上）"
     "或學分學程課程（不限同一領域專長、跨域專長或學分學程）。"
-    "基礎醫學與非臨床專業科目由學生所屬學系認定，法規本身沒有固定科目表，所以工具只算總學分與共同必修及通識；"
-    "修畢的所屬學系必修、領域專長等課程是否認列，由所屬學系審查後提院學士學位審查小組決定。"
+    "基礎醫學與非臨床專業科目由各學系認定，下面的清單是院學士網頁公告的 {year}「{dept}」系認定修習科目："
+    "C1 只有原{dept}的學生能修，C2 全院院學士都可以跨系修。"
+    "清單上的課是「可列入畢業資格之科目」，不是每一門都必修，實際認列由所屬學系審查後提院學士學位審查小組決定。"
+    "修課時還要照該學期公告的課程時間表所列課號與班次，否則學分不承認。"
+    "領域專長那一項工具沒有計算。"
     "申請資格：四年制學系須修畢一至二年級必修、六年制須修畢一至三年級必修，"
-    "至遲於修業年限最後一年第一學期開始前提出。",
-    [], [],
-    {"total": 128, "common": 24},
-    no_course_table=True,
+    "至遲於修業年限最後一年第一學期開始前提出。"
 )
+
+if MEDICAL:
+    _c2 = [
+        {"name": x["name"], "credits": x["credits"], "group": MED_C2_LABEL,
+         "identifier": x["identifier"]}
+        for x in MEDICAL.get("c2", [])
+    ]
+    for _dept, _courses in sorted(MEDICAL.get("c1", {}).items()):
+        _c1_label = MED_C1_LABEL.format(dept=_dept)
+        degree(
+            "CMED-" + _dept, "醫學院（原%s）" % _dept, "醫學院院學士學位", 128, "112.06.21",
+            MED_RULES.format(dept=_dept, year=MEDICAL.get("year", "")),
+            [{"name": _c1_label}, {"name": MED_C2_LABEL}],
+            [{"name": x["name"], "credits": x["credits"], "group": _c1_label,
+              "identifier": x["identifier"]} for x in _courses] + _c2,
+            {"total": 128, "common": 24},
+        )
+else:
+    # 沒跑過 medical-courses.py 時退回只算總學分與共同必修
+    degree(
+        "CMED", "醫學院", "醫學院院學士學位", 128, "112.06.21",
+        MED_RULES.format(dept="所屬學系", year="") +
+        "（本次產生時沒有讀到 scripts/medical-courses.json，所以沒有科目清單。）",
+        [], [],
+        {"total": 128, "common": 24},
+        no_course_table=True,
+    )
 
 # ---------------------------------------------------------------- 工學院
 ENG_GROUPS = [
