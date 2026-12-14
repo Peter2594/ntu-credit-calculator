@@ -11,15 +11,23 @@ import { redactContacts } from './regrules.js'
  */
 const DATA = fileURLToPath(new URL('../../public/data/', import.meta.url))
 
-const files = [
-  ...readdirSync(DATA).filter((f) => f.endsWith('.json')).map((f) => join(DATA, f)),
-  ...readdirSync(join(DATA, 'requirements')).filter((f) => f.endsWith('.json'))
-    .map((f) => join(DATA, 'requirements', f)),
-]
+/**
+ * 遞迴走訪，不要列舉檔名或資料夾：新的抓取程式只要把檔案寫進 public/data，
+ * 這組測試就自動涵蓋。先前只掃 requirements/，別的資料檔各自土法煉鋼。
+ */
+function walk(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
+  )
+}
+
+const files = walk(DATA)
 
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/
 const PHONE = /\(0\d\)\s?\d{7,8}|0\d-\d{7,8}|09\d{2}-?\d{6}|分機\s?\d+/
 const STUDENT_ID = /\b[A-Za-z]\d{8}\b/
+// 查詢系統的頁面上有主責教師與聯絡窗口，科目表 PDF 上有授課教師
+const CONTACT_LABEL = /主責教師|聯絡窗口|承辦人姓名|授課教師/
 
 describe('公開資料不含個資', () => {
   it('找得到資料檔', () => {
@@ -39,6 +47,11 @@ describe('公開資料不含個資', () => {
   it.each(files.map((f) => [f.slice(DATA.length), f] as const))('%s 沒有學號', (_, path) => {
     const text = readFileSync(path, 'utf8')
     expect(STUDENT_ID.exec(text)?.[0]).toBeUndefined()
+  })
+
+  it.each(files.map((f) => [f.slice(DATA.length), f] as const))('%s 沒有抄進聯絡人欄位', (_, path) => {
+    const text = readFileSync(path, 'utf8')
+    expect(CONTACT_LABEL.exec(text)?.[0]).toBeUndefined()
   })
 })
 
