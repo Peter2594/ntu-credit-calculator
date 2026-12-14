@@ -219,9 +219,10 @@ export function ProgramProgress({ program, result, baseline, courses }: {
                 : unmetGroups.length > 0 ? (isMain ? '學分夠了，還有規定沒達到' : '學分夠了，模組還沒達標')
                   : program.unverifiedSubjects
                     ? <>學分夠了，科目未驗證<Info text={program.unverifiedSubjects} /></>
-                    : '已達標'}
+                    : <>依本工具計算已達標<Info text="這是依公告規定試算的結果，不是畢業資格審查。實際是否通過以系辦與教務處審查為準。" /></>}
             </div>
           )}
+          <Provenance program={program} />
           {chips.length > 0 && (
             <div className="gap-chips">
               {chips.map((text) => <span key={text} className="gap-chip">{text}</span>)}
@@ -312,6 +313,30 @@ export function ProgramProgress({ program, result, baseline, courses }: {
       {panel('不計入', ['不計入'])}
       </div>
       )}
+    </div>
+  )
+}
+
+/**
+ * 結論旁標出依據：規定是哪一年的、資料什麼時候抓的。
+ * 規定每年會改，學生看到的數字可能是別屆的版本 —— 頁尾那行免責聲明離結論太遠，看不到。
+ */
+function Provenance({ program }: { program: Program }) {
+  const source = program.source
+  if (!source) return null
+
+  const basis = source.kind === '院學士'
+    ? `依《${program.name}修業辦法》${source.year} 版`
+    : source.kind === '跨校'
+      ? `依 ${source.year} 學年度科目表`
+      : source.kind === '學程'
+        ? '依學程公告的科目表'
+        : `依 ${source.year} 學年度規定`
+
+  return (
+    <div className="provenance muted">
+      {basis}
+      {source.fetchedAt && ` · 資料抓取於 ${source.fetchedAt.slice(0, 10)}`}
     </div>
   )
 }

@@ -128,8 +128,12 @@ export type Program = {
    * 有值時進度不會顯示「已達標」，只說學分夠了，避免學生以為自己能畢業。
    */
   unverifiedSubjects?: string
-  /** 門檻從官方資料帶入時記下來源，方便使用者核對。跨校雙主修、輔系的 deptCode 是「學校|學系」。 */
-  source?: { year: string; deptCode: string; kind?: ProgramKind | '跨校' }
+  /**
+   * 門檻從官方資料帶入時記下來源，方便使用者核對。跨校雙主修、輔系的 deptCode 是「學校|學系」。
+   * fetchedAt 是那份官方資料的抓取日期，畫面上會標在結論旁邊 —— 規定每年會改，
+   * 學生要能看出自己看的是哪一版。
+   */
+  source?: { year: string; deptCode: string; kind?: ProgramKind | '跨校'; fetchedAt?: string }
 }
 
 export type Slot = {

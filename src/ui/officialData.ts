@@ -66,12 +66,20 @@ export function refreshMainRules(programs: Program[], years: Map<string, Officia
   let changed = false
   const next = programs.map((p) => {
     if (p.kind !== '主修' || !p.source || (p.source.kind ?? '主修') !== '主修') return p
-    const dept = years.get(p.source.year)?.departments.find((d) => d.code === p.source!.deptCode)
+    const year = years.get(p.source.year)
+    const dept = year?.departments.find((d) => d.code === p.source!.deptCode)
     if (!dept) return p
     const rules = creditRulesFor(dept)
-    if (JSON.stringify(rules) === JSON.stringify(p.creditRules ?? {})) return p
+    // 舊存檔沒記抓取日期，資料載入後補上，結論旁才標得出資料是哪一版
+    const fetchedAt = year?.fetchedAt
+    const sameRules = JSON.stringify(rules) === JSON.stringify(p.creditRules ?? {})
+    if (sameRules && (!fetchedAt || p.source.fetchedAt === fetchedAt)) return p
     changed = true
-    return { ...p, creditRules: rules }
+    return {
+      ...p,
+      creditRules: rules,
+      ...(fetchedAt ? { source: { ...p.source, fetchedAt } } : {}),
+    }
   })
   return changed ? next : null
 }

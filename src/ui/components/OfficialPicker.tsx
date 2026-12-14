@@ -89,7 +89,7 @@ export function OfficialPicker({ program, onChange }: Props) {
       name: d.name,
       deptPrefix: withGraduatePrefix(d.deptPrefix),
       ...requirementsFor(program.kind, d),
-      source: { year, deptCode: d.code, kind: program.kind },
+      source: { year, deptCode: d.code, kind: program.kind, ...(data?.fetchedAt ? { fetchedAt: data.fetchedAt } : {}) },
     })
   }
 
