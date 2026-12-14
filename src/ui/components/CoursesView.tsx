@@ -53,7 +53,10 @@ export function CoursesView({ state, actions, goTo }: Props) {
     setPreview(null)
     setSkipped([])
     setRaw('')
-    setFilter('dept')
+    // 匯入後預設看「本系課」，但大一只修共同必修與通識、或貼的是範例資料時一門都沒有，
+    // 切過去會看到「沒有符合的課程」，像壞掉。真的有本系課才切。
+    const ownDept = new Set(state.programs.flatMap(deptPrefixesOf))
+    setFilter(preview.some((c) => ownDept.has(deptPrefixOf(c.identifier))) ? 'dept' : 'all')
   }
 
   const prefixes = new Set(state.programs.flatMap(deptPrefixesOf))

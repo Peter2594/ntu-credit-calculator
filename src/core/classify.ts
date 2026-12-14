@@ -34,8 +34,13 @@ export function freshmanKind(course: ParsedCourse): 'seminar' | 'lecture' | unde
   if (!listed && !named) return undefined
   return course.name.includes('講座') ? 'lecture' : 'seminar'
 }
-/** 不及格沒有拿到學分。 */
-const FAILED = new Set(['F', 'X', '不通過'])
+/**
+ * 不及格沒有拿到學分。
+ * 台大的等第只有 A+ 到 F（學士班及格線 C-），沒有 D、E；
+ * E 來自臺大系統跨校課程（臺師大 E 是 1–49 分），是不及格。
+ * D 的語意兩校不同（臺師大 50–59 不及格），成績單上怎麼記還沒確認，所以先沿用舊行為當及格。
+ */
+const FAILED = new Set(['F', 'X', 'E', '不通過'])
 
 /** 學程的本系前綴，可用逗號列出多個（系與所常分屬不同前綴）。 */
 export function deptPrefixesOf(program: Program): string[] {

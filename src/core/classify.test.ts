@@ -379,3 +379,11 @@ describe('課名的異體字與全半形', () => {
       .toBe('一般選修')
   })
 })
+
+describe('E 等第', () => {
+  it('不計入畢業學分，與 GPA 的零學分一致', () => {
+    // 台大沒有 E；E 來自跨校課程（臺師大 E 是 1–49 分），不及格
+    expect(classify(course({ name: '某課', identifier: 'TA01UG004', credits: 3, grade: 'E' }), program))
+      .toBe('不計入')
+  })
+})
