@@ -21,6 +21,9 @@ type Spec = {
   owner?: string
   totalCourses?: number
   totalCredits?: number
+  note?: string
+  endedAt?: string
+  retiredAt?: string
   slots: Slot[]
 }
 
@@ -118,6 +121,30 @@ describe('領域專長資料', () => {
       everyCourse(p).filter((c) => /替代課程|併修|\(\d/.test(c.name)).map((c) => `${p.code} ${c.name}`),
     )
     expect(dirty).toEqual([])
+  })
+
+  it('抓到了終止與退場的學期', () => {
+    // 備註欄寫「114-2終止， 116-2退場」。沒抓這欄的話，已停招的專長看起來和現行的一樣
+    const ended = programs.filter((p) => p.endedAt)
+    expect(ended.length).toBeGreaterThan(20)
+    for (const p of ended) {
+      expect(p.endedAt, p.code).toMatch(/^\d{3}-\d$/)
+      expect(p.note, p.code).toContain('終止')
+      if (p.retiredAt) expect(p.retiredAt).toMatch(/^\d{3}-\d$/)
+    }
+    // 沒有備註的就不該有終止學期
+    for (const p of programs.filter((x) => !x.note)) expect(p.endedAt, p.code).toBeUndefined()
+  })
+
+  it('同名同單位最多只有一個現行版本', () => {
+    // 專長改版會發新代碼、把舊的標終止。若有兩個現行的同名版本，代表備註漏抓了
+    const live = new Map<string, string[]>()
+    for (const p of programs) {
+      if (p.endedAt) continue
+      const key = `${p.owner ?? ''}／${p.name}`
+      live.set(key, [...(live.get(key) ?? []), p.code])
+    }
+    expect([...live].filter(([, codes]) => codes.length > 1)).toEqual([])
   })
 
   it('沒有把主責教師的姓名信箱抄進公開資料', () => {

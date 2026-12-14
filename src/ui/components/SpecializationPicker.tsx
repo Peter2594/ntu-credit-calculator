@@ -21,8 +21,21 @@ type Specialization = {
   owner?: string
   totalCourses?: number
   totalCredits?: number
+  /** 備註原文，例如「114-2終止， 116-2退場」 */
+  note?: string
+  /** 該學期起不再招收新學生 */
+  endedAt?: string
+  /** 該學期整個移除，已在修的學生要在那之前修完 */
+  retiredAt?: string
   slots: Slot[]
 }
+
+/**
+ * 同一個專長改版時會發新代碼、把舊的標終止，所以同名會有兩三筆。
+ * 已終止的不能再登記，但已經在修的學生到退場前還需要它，所以不刪，只標出來排在後面。
+ */
+const endedLabel = (s: Specialization) =>
+  s.endedAt ? `已於 ${s.endedAt} 終止${s.retiredAt ? `、${s.retiredAt} 退場` : ''}` : ''
 
 type SpecializationData = { source: string; fetchedAt: string; programs: Specialization[] }
 
@@ -108,6 +121,7 @@ function derive(s: Specialization, program: Program, fetchedAt?: string): Progra
 
 function specNote(s: Specialization): string {
   const parts = [
+    endedLabel(s) ? `這個專長${endedLabel(s)}，不再招收新學生；已經登記的人要在退場前修完` : '',
     s.owner ? `主責單位：${s.owner}` : '',
     s.period ? `施行學期：${s.period}` : '',
     s.totalCourses && s.totalCredits ? `應修 ${s.totalCourses} 門課、共 ${s.totalCredits} 學分` : '',
@@ -150,7 +164,7 @@ export function SpecializationPicker({
 }) {
   const [data, setData] = useState<SpecializationData | null>(null)
   const [error, setError] = useState(false)
-  const [query, setQuery] = useState('')
+  const [owner, setOwner] = useState('')
 
   useEffect(() => {
     loadSpecializations().then(setData, () => setError(true))
@@ -161,17 +175,18 @@ export function SpecializationPicker({
     (s) => s.code === program.source?.deptCode && program.source?.kind === '領域專長',
   )
 
-  // 287 個領域專長塞不進下拉選單，用關鍵字篩：專長名稱、主責單位、課名都算
-  const matches = useMemo(() => {
-    if (!all) return []
-    const q = query.trim()
-    if (!q) return []
-    const hit = (s: Specialization) =>
-      s.name.includes(q) ||
-      (s.owner ?? '').includes(q) ||
-      s.slots.some((slot) => slot.options.some((c) => c.name.includes(q)))
-    return all.filter(hit).slice(0, 30)
-  }, [all, query])
+  // 先選主責單位再選專長，跟查詢系統的操作一致；287 個擠在同一個選單裡找不到
+  const owners = useMemo(
+    () => [...new Set((all ?? []).map((s) => s.owner ?? '其他'))].sort((a, b) => a.localeCompare(b, 'zh-Hant')),
+    [all],
+  )
+
+  const current = owner || selected?.owner || ''
+  const inOwner = useMemo(() => {
+    const list = (all ?? []).filter((s) => (s.owner ?? '其他') === current)
+    // 現行的排前面，同組內照代碼，這樣改版後的新代碼會排在舊的後面
+    return list.sort((a, b) => Number(!!a.endedAt) - Number(!!b.endedAt) || a.code.localeCompare(b.code))
+  }, [all, current])
 
   if (error) {
     return <p className="notice">領域專長資料載入失敗，請重新整理，或在下面手動填門檻。</p>
@@ -181,39 +196,41 @@ export function SpecializationPicker({
     <div className="stack-sm">
       <label className="field">
         <span className="field-label">
-          找領域專長
-          <Info text="輸入專長名稱、開課單位或課名的一部分。資料取自教務處的領域專長查詢系統。" />
+          主責單位
+          <Info text="資料取自教務處的領域專長查詢系統，和那邊一樣先選單位再選專長。" />
         </span>
-        <input
-          type="search"
-          value={query}
-          placeholder={all ? '例如：永續、資料科學、熱傳' : '載入中…'}
-          disabled={!all}
-          onChange={(e) => setQuery(e.target.value)}
-        />
+        <select value={current} disabled={!all} onChange={(e) => setOwner(e.target.value)}>
+          <option value="" disabled>{all ? '請選擇主責單位' : '載入中…'}</option>
+          {owners.map((o) => (
+            <option key={o} value={o}>{o}</option>
+          ))}
+        </select>
       </label>
 
-      {query.trim() !== '' && (
-        <ul className="pick-list">
-          {matches.length === 0 && <li className="muted">沒有符合的領域專長</li>}
-          {matches.map((s) => (
-            <li key={s.code}>
-              <button
-                className={`btn ghost small${s.code === selected?.code ? ' active' : ''}`}
-                onClick={() => {
-                  // 換專長時把舊的抵免與自訂規則清掉，不然會留在新的清單上
-                  const { waivers, groupRules, outsideRules, ...rest } = program
-                  onChange(derive(s, rest, data?.fetchedAt))
-                  setQuery('')
-                }}
-              >
-                {s.name}
-                {s.owner && <span className="muted">（{s.owner}）</span>}
-              </button>
-            </li>
+      <label className="field">
+        <span className="field-label">
+          領域專長
+          <Info text="標「已終止」的不再招收新學生；已經在修的人到退場學期前還是要照它的清單修完。" />
+        </span>
+        <select
+          value={selected?.code ?? ''}
+          disabled={!current}
+          onChange={(e) => {
+            const s = all?.find((x) => x.code === e.target.value)
+            if (!s) return
+            // 換專長時把舊的抵免與自訂規則清掉，不然會留在新的清單上
+            const { waivers, groupRules, outsideRules, ...rest } = program
+            onChange(derive(s, rest, data?.fetchedAt))
+          }}
+        >
+          <option value="" disabled>{current ? '請選擇領域專長' : '先選主責單位'}</option>
+          {inOwner.map((s) => (
+            <option key={s.code} value={s.code}>
+              {s.name}（{s.period}{s.endedAt ? ` 起，已於 ${s.endedAt} 終止` : ''}）
+            </option>
           ))}
-        </ul>
-      )}
+        </select>
+      </label>
 
       {selected && (
         <div className="rule-box">

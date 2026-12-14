@@ -59,23 +59,36 @@ def get(path: str) -> str:
         return r.read().decode("utf-8", "replace")
 
 
-def list_programs() -> list[str]:
-    """逐頁取得所有領域專長的代碼。"""
-    codes: list[str] = []
+ROW = re.compile(r"(?is)<tr[^>]*>(.*?)</tr>")
+CELL = re.compile(r"(?is)<td[^>]*>(.*?)</td>")
+# 備註欄寫「114-2終止， 116-2退場」：終止＝該學期起不再招收新學生，退場＝整個移除。
+# 同一個專長改版時會發新代碼、舊的標終止，所以同名會有兩三筆，不看備註就分不出現行的是哪個。
+ENDED = re.compile(r"(\d+-\d)\s*終止")
+RETIRED = re.compile(r"(\d+-\d)\s*退場")
+
+
+def list_programs() -> dict[str, str]:
+    """逐頁取得所有領域專長的代碼與備註欄（代碼 -> 備註原文，沒有備註就是空字串）。"""
+    found: dict[str, str] = {}
     page = 1
     while True:
         html = get(f"/Domain/search?lang=zh&period=all&page={page}")
-        found = re.findall(r"program=(\d+)", html)
-        new = [c for c in dict.fromkeys(found) if c not in codes]
-        if not new:
+        before = len(found)
+        for tr in ROW.findall(html):
+            cells = CELL.findall(tr)
+            code = re.search(r"program=(\d+)", tr)
+            if not code or len(cells) < 4 or code.group(1) in found:
+                continue
+            note = re.sub(r"\s+", " ", re.sub(r"(?s)<[^>]+>", " ", cells[3])).strip()
+            found[code.group(1)] = note
+        if len(found) == before:
             break
-        codes.extend(new)
         pages = {int(x) for x in re.findall(r"page=(\d+)", html)}
         if not pages or page >= max(pages):
             break
         page += 1
         time.sleep(PAUSE)
-    return codes
+    return found
 
 
 def clean(html: str) -> str:
@@ -182,7 +195,8 @@ def parse_program(code: str, html: str) -> dict | None:
 
 
 def main():
-    codes = list_programs()
+    notes = list_programs()
+    codes = list(notes)
     print(f"列出 {len(codes)} 個領域專長", file=sys.stderr)
 
     programs, failed = [], []
@@ -193,6 +207,13 @@ def main():
             failed.append((code, str(exc)))
             parsed = None
         if parsed:
+            note = notes.get(code, "")
+            if note:
+                parsed["note"] = note
+                if m := ENDED.search(note):
+                    parsed["endedAt"] = m.group(1)
+                if m := RETIRED.search(note):
+                    parsed["retiredAt"] = m.group(1)
             programs.append(parsed)
         else:
             failed.append((code, "沒有課程資訊表"))
