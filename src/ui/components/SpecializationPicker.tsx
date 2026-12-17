@@ -68,11 +68,11 @@ function slotLabel(s: Slot, index: number): string {
 
 /**
  * 領域專長的認證本來就是以課程識別碼自動審核的，所以一律以識別碼比對，不靠課名。
- * 替代課程也列進去，不然學生修了替代的那門會被判未修。
- *
- * 併修的另一門「沒有」列進來：一個名額只對應一筆 RequiredCourse，學分是合併後的，
- * 硬塞第二門會讓同一個名額佔兩筆、和 maxCourses 打架。所以只比對第一門，
- * 兩門都要修完這件事靠 specNote 的提醒，README 也記了這個限制。
+ * 替代課程與併修的另一門都要列進去：
+ * - 替代課程不列，修了替代的那門會被判未修。
+ * - 併修的另一門不列，它就配不到任何項目，會被歸到外文或一般選修、學分完全不計入。
+ *   語音音韻（102014）兩個名額都是併修，全部修完也只算到 9/15，任何學生都不可能達標。
+ * 併修的學分掛在第一門（頁面給的是合併學分），第二門記 0，才不會重複計算。
  */
 function expand(c: SpecCourse, group: string): RequiredCourse[] {
   const self: RequiredCourse = {
@@ -83,22 +83,47 @@ function expand(c: SpecCourse, group: string): RequiredCourse[] {
     group,
     scope: '限本系課程',
   }
-  return [self, ...(c.alternatives ?? []).flatMap((a) => expand(a, group))]
+  const coReqs: RequiredCourse[] = (c.coRequisites ?? []).map((id) => ({
+    code: '',
+    identifier: id,
+    name: `${c.name}（併修）`,
+    credits: 0,
+    group,
+    scope: '限本系課程',
+  }))
+  return [self, ...coReqs, ...(c.alternatives ?? []).flatMap((a) => expand(a, group))]
 }
 
 /** 從領域專長資料帶入的欄位。使用者自填的門檻不在其中。 */
 function derive(s: Specialization, program: Program, fetchedAt?: string): Program {
-  // 指定必修合成一組，門檻是它的門數；其餘每個名額各自一組。
-  // 上下限都設成同一個數字：一個名額只算一門，多修的替代課程或同組其他選項不該重複計入學分。
-  const requiredCount = s.slots.filter(soleOption).length
+  // 封頂改用學分而不是門數：一個名額最多值它的學分。用門數封頂的話，
+  // 併修的名額（兩門課、合併學分）會被當成兩門而砍掉一半——語音音韻全部修完只算到 9/15。
+  const sole = s.slots.filter(soleOption)
+  const courseCount = (c: SpecCourse): number => 1 + (c.coRequisites?.length ?? 0)
+  /** 這個名額最多／最少能拿到的學分：在選項裡挑最大／最小的那幾個 */
+  const slotCredits = (slot: Slot, pick: 'max' | 'min') => {
+    const values = slot.options.map((c) => c.credits).sort((a, b) => a - b)
+    const chosen = pick === 'max' ? values.slice(-slot.choose) : values.slice(0, slot.choose)
+    return chosen.reduce((n, x) => n + x, 0)
+  }
   const groups = [
-    ...(requiredCount
-      ? [{ name: REQUIRED_GROUP, minCourses: requiredCount, maxCourses: requiredCount }]
+    ...(sole.length
+      ? [{
+          name: REQUIRED_GROUP,
+          // 併修的名額要兩門都修完才算，所以門數按實際課數算
+          minCourses: sole.reduce((n, slot) => n + courseCount(slot.options[0]!), 0),
+          maxCredits: sole.reduce((n, slot) => n + (slot.options[0]?.credits ?? 0), 0),
+        }]
       : []),
     ...s.slots.flatMap((slot, i) =>
       soleOption(slot)
         ? []
-        : [{ name: slotLabel(slot, i), minCourses: slot.choose, maxCourses: slot.choose }],
+        : [{
+            name: slotLabel(slot, i),
+            minCourses: slot.choose,
+            minCredits: slotCredits(slot, 'min'),
+            maxCredits: slotCredits(slot, 'max'),
+          }],
     ),
   ]
   return {
