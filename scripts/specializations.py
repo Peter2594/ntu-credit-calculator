@@ -33,7 +33,9 @@ HEADERS = {"User-Agent": "Mozilla/5.0"}
 PAUSE = 0.4
 
 IDENTIFIER = re.compile(r"^[0-9A-Z]{3}\s?[0-9A-Z]{5,6}$")
-TOTAL = re.compile(r"合計\s*(\d+)\s*門課，共\s*([\d.]+)\s*學分")
+# 各選項學分不同的時候，合計寫成區間：「合計 5 門課，共 13 - 15 學分」。
+# 只吃單一數字的話，這類專長（287 個裡有 25 個）的學分會整個抓不到。
+TOTAL = re.compile(r"合計\s*(\d+)\s*門課，共\s*([\d.]+)(?:\s*[-–~]\s*([\d.]+))?\s*學分")
 PERIOD = re.compile(r"施行學期：\s*(\S+)")
 OWNER = re.compile(r"主責單位：\s*(\S+)")
 NAME_HEAD = re.compile(r'<div class="main-title">(.*?)</div>', re.S)
@@ -44,12 +46,15 @@ CHOICE = re.compile(r'card-table-multirow-title zh"[^>]*>\s*以下課程\s*(\d+)
 #   card-table-row        單獨一門必修，自己佔一個編號
 #   card-table-multirow   一個編號底下有多個選項或替代課程
 #     card-table-row-choose    該編號的可選項
-#     card-table-row-replace   前一個選項的替代課程
+#     card-table-replace       緊接在它前面那一個選項的替代課程區塊
+#       card-table-row-replace   區塊裡的一門替代課程
+# 替代課程只屬於緊接在它前面的那個選項（該選項的課名欄位會有 span.alt 標記），
+# 不是整個名額共用：101001 古典詩歌的名額 4 是 3 選 1，替代課程只替代「陶淵明詩」。
 # 一個編號就是一個名額；「N 選 M」代表那個編號要選 M 門。
 BLOCK = re.compile(r'<div class="card-table-(multirow|row)">')
 ROW_CHOOSE = re.compile(r'<div class="card-table-row-choose">(.*?)(?=<div class="card-table-(?:row-choose|replace)"|\Z)', re.S)
 ROW_REPLACE = re.compile(r'<div class="card-table-row-replace">(.*?)(?=<div class="card-table-row-replace"|\Z)', re.S)
-REPLACE_BOX = re.compile(r'<div class="card-table-replace">(.*?)(?=<div class="card-table-row-choose"|\Z)', re.S)
+REPLACE_BOX = re.compile(r'^\s*<div class="card-table-replace">(.*?)(?=<div class="card-table-row-choose"|\Z)', re.S)
 FIELD = re.compile(r'<div class="card-table-(courseID|name|credit)[^"]*"[^>]*>(.*?)</div>', re.S)
 
 
@@ -127,7 +132,9 @@ def read_course(block: str) -> dict | None:
     ids = [x for x in ids if x and IDENTIFIER.match(x.replace(" ", "") if " " not in x else x)]
     name = clean(raw.get("name", ""))
     credit = clean(raw.get("credit", ""))
-    if not ids or not name or not re.match(r"^\d+(?:\.\d+)?$", credit):
+    # 0 學分的必修存在（機械工程概論在頁面上寫成「.00」，小數點前沒有數字），
+    # 要求學分大於 0 或小數點前一定有數字，都會把這種名額整個丟掉。
+    if not ids or not name or not re.match(r"^(?:\d+(?:\.\d+)?|\.\d+)$", credit):
         return None
     value = float(credit)
     course = {
@@ -172,8 +179,9 @@ def parse_program(code: str, html: str) -> dict | None:
             course = read_course(opt.group(1))
             if not course:
                 continue
-            # 這個選項後面若接著替代課程區塊，裡面每一列都算它的替代
-            box = REPLACE_BOX.search(chunk[opt.end(1):])
+            # 只有「緊接在」這個選項後面的區塊才是它的替代課程。用 search 往後找整段的話，
+            # 同名額排在前面的選項會全部被掛上後面某個選項的替代課程。
+            box = REPLACE_BOX.match(chunk[opt.end(1):])
             if box:
                 alts = [a for a in (read_course(r.group(1)) for r in ROW_REPLACE.finditer(box.group(1))) if a]
                 if alts:
@@ -189,7 +197,9 @@ def parse_program(code: str, html: str) -> dict | None:
         "name": name,
         **({"period": period.group(1)} if period else {}),
         **({"owner": owner.group(1)} if owner else {}),
+        # totalCredits 取區間下限＝修到的最少學分，也就是門檻；上限另外記
         **({"totalCourses": int(total.group(1)), "totalCredits": float(total.group(2))} if total else {}),
+        **({"totalCreditsMax": float(total.group(3))} if total and total.group(3) else {}),
         "slots": slots,
     }
 
@@ -227,15 +237,22 @@ def main():
         "programs": sorted(programs, key=lambda p: p["code"]),
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    # 網站改版或臨時故障時，寧可不寫也不要用殘缺資料覆蓋好的那一份
+    if failed:
+        print(f"有 {len(failed)} 個頁面沒讀到，不覆蓋既有資料：{failed[:10]}", file=sys.stderr)
+        return 1
+    if len(programs) < len(codes):
+        print(f"只解析出 {len(programs)}/{len(codes)}，不覆蓋既有資料", file=sys.stderr)
+        return 1
+
     with io.open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
 
     courses = sum(len(o) + sum(len(c.get("alternatives", [])) for c in o)
                   for p in programs for s_ in p["slots"] for o in [s_["options"]])
     print(f"\n{len(programs)} 個領域專長、{courses} 筆課程寫進 {OUT}")
-    if failed:
-        print(f"沒讀到的 {len(failed)} 個：{failed[:10]}", file=sys.stderr)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -28,7 +28,7 @@ const FIELDS: Record<string, keyof RulePage> = {
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ' }
 
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g
-/** 「…學系 劉宇誠 承辦人電子信箱」這種夾在空白之間的承辦人姓名；「由日文系承辦人確認」不會被誤刪 */
+/** 「…學系 王小明 承辦人電子信箱」這種夾在空白之間的承辦人姓名；「由日文系承辦人確認」不會被誤刪 */
 const STAFF_NAME = /(?<=\s)[一-鿿]{2,3}(?=\s*承辦人)/g
 
 /**

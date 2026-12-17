@@ -10,6 +10,7 @@ import { redactContacts } from './regrules.js'
  * 這組測試擋的是「抓取程式改壞了、個資又被 commit 進來」。
  */
 const DATA = fileURLToPath(new URL('../../public/data/', import.meta.url))
+const ROOT = fileURLToPath(new URL('../../', import.meta.url))
 
 /**
  * 遞迴走訪，不要列舉檔名或資料夾：新的抓取程式只要把檔案寫進 public/data，
@@ -23,16 +24,52 @@ function walk(dir: string): string[] {
 
 const files = walk(DATA)
 
+/**
+ * 個資不是只會跑進 public/data。真正外洩過的那一筆是 redactContacts 的測試字串，
+ * 裡面放了真的承辦人姓名與信箱，而原本的掃描只看 public/data，所以一路活著被推上 GitHub。
+ * 這裡掃整個 repo 的原始碼、資料與測試夾具，只跳過產出物與外部套件。
+ */
+const SKIP = new Set(['node_modules', 'dist', '.git', '.cache', '__pycache__', 'coverage'])
+const TEXT = /\.(ts|tsx|js|jsx|json|py|md|html|css|yml|yaml)$/
+
+function walkRepo(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    if (SKIP.has(e.name)) return []
+    const full = join(dir, e.name)
+    return e.isDirectory() ? walkRepo(full) : TEXT.test(e.name) ? [full] : []
+  })
+}
+
+const repoFiles = walkRepo(ROOT)
+
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/
 const PHONE = /\(0\d\)\s?\d{7,8}|0\d-\d{7,8}|09\d{2}-?\d{6}|分機\s?\d+/
 const STUDENT_ID = /\b[A-Za-z]\d{8}\b/
 // 查詢系統的頁面上有主責教師與聯絡窗口，科目表 PDF 上有授課教師
 const CONTACT_LABEL = /主責教師|聯絡窗口|承辦人姓名|授課教師/
 
-describe('公開資料不含個資', () => {
-  it('找得到資料檔', () => {
-    expect(files.length).toBeGreaterThanOrEqual(9)
+describe('整個 repo 不含真人的聯絡資料', () => {
+  it('掃得到檔案', () => {
+    // 跑到 11 個資料檔、數百個原始檔；掃到的檔案數崩掉代表走訪壞了
+    expect(files.length).toBeGreaterThanOrEqual(11)
+    expect(repoFiles.length).toBeGreaterThan(50)
   })
+
+  it('沒有任何真實信箱', () => {
+    // 佔位字串與明顯的假資料例外；其餘一律不准
+    const ALLOW = /abc@ntu\.edu\.tw|example\.com|noreply@|@types\//
+    const hits = repoFiles.flatMap((path) => {
+      const text = readFileSync(path, 'utf8')
+      return text.split('\n').flatMap((line, i) => {
+        const m = EMAIL.exec(line)
+        return m && !ALLOW.test(line) ? [`${path.slice(ROOT.length)}:${i + 1} ${m[0]}`] : []
+      })
+    })
+    expect(hits).toEqual([])
+  })
+})
+
+describe('公開資料不含個資', () => {
 
   it.each(files.map((f) => [f.slice(DATA.length), f] as const))('%s 沒有信箱', (_, path) => {
     const text = readFileSync(path, 'utf8')
@@ -62,7 +99,8 @@ describe('redactContacts', () => {
   })
 
   it('拿掉夾在空白之間的承辦人姓名', () => {
-    expect(redactContacts('繳交至生物產業傳播暨發展學系 劉宇誠 承辦人電子信箱：ycliou@ntu.edu.tw'))
+    // 用假名假信箱：這個 repo 是公開的，測試字串本身也不能放真的承辦人資料
+    expect(redactContacts('繳交至生物產業傳播暨發展學系 王小明 承辦人電子信箱：abc@ntu.edu.tw'))
       .toBe('繳交至生物產業傳播暨發展學系 承辦人電子信箱：〔承辦人信箱，見系所公告〕')
   })
 
