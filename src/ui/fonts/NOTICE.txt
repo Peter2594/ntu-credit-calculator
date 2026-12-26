@@ -1,0 +1,19 @@
+NotoSerifTC-display-900.woff2
+
+這是 Noto Serif TC 的「修改版」（OFL 1.1 FAQ 2.6 定義的 Modified Version）：
+  - 從可變字體取樣、字重固定在 900
+  - 裁成只含本站標題用到的字元（見 scripts/subset_display_font.py）
+
+字體：Noto Serif TC（由 Adobe 的 Source Han Serif 衍生）
+版權：© 2017-2023 Adobe (http://www.adobe.com/)
+      ↑ 取自字體自身的 name table nameID 0，不是憑印象寫的
+授權：SIL Open Font License, Version 1.1
+
+保留字體名稱（Reserved Font Name）：
+Noto CJK 的授權檔與本字體的 metadata 都沒有宣告保留名稱，
+上游 Source Han Serif 保留的是 "Source"，本子集沒有用到該字串，
+CSS 另以 "NTUCC Display" 命名，不與原字體衝突。
+
+OFL 1.1 第 2 條要求每份散布的副本都附上版權聲明與完整授權條文。
+完整條文在同目錄的 OFL.txt，另有一份放在 public/licenses/ 以隨網站一起發佈。
+本字體僅受 OFL 規範，不適用本專案其餘程式碼的授權。

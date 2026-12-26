@@ -17,6 +17,7 @@ import { loadSpecializations, refreshSpecializations } from './components/Specia
 import { loadCollegeDegrees, refreshCollegeDegrees } from './components/CollegeDegreePicker'
 import { loadAlliance, refreshAlliance } from './components/AlliancePicker'
 import { loadYear, refreshMainRules, type OfficialYear } from './officialData'
+import { useTheme } from './theme'
 
 export type Tab = 'dashboard' | 'courses' | 'schedule' | 'trial' | 'programs'
 
@@ -51,6 +52,7 @@ export function App() {
   const [trial, setTrial] = useState<Course[]>([])
   const trialKeys = new Set(trial.map((c) => `${c.name}|${c.identifier ?? ''}`))
   const [tab, setTab] = useState<Tab>(state.programs.length === 0 ? 'programs' : 'dashboard')
+  const [theme, setTheme] = useTheme()
 
   // 已選的學分學程換成最新的課程清單與門檻
   const hasCreditProgram = state.programs.some((p) => p.source?.kind === '學程')
@@ -184,9 +186,20 @@ export function App() {
             <span className="brand-mark" aria-hidden="true">學</span>
             <span className="brand-name">學分計算表</span>
           </div>
-          <span className="privacy-badge" title="沒有伺服器，資料不會上傳">
-            <span className="lock" aria-hidden="true">●</span> 資料只存在本機
-          </span>
+          <div className="masthead-right">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              aria-label={theme === 'dark' ? '切換到淺色主題' : '切換到深色主題'}
+              title={theme === 'dark' ? '切換到淺色主題' : '切換到深色主題'}
+            >
+              <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+            </button>
+            <span className="privacy-badge" title="沒有伺服器，資料不會上傳">
+              <span className="lock" aria-hidden="true">●</span> 資料只存在本機
+            </span>
+          </div>
         </div>
         <nav className="tabs" aria-label="主選單">
           {TABS.map((t) => (

@@ -157,6 +157,7 @@ export function TrialView({ state, actions, trial, setTrial }: Props) {
             program={p}
             baseline={baseline.get(p.id)!}
             result={after.get(p.id)!}
+            mode={trial.length > 0 ? `含試算 ${trial.length} 門` : '只算已修'}
           />
         </article>
       ))}
