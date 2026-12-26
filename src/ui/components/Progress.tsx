@@ -139,13 +139,108 @@ function Ring({ value, total }: { value: number; total?: number }) {
   )
 }
 
+/** MAGI 面板：梯形紅底、琥珀描邊，點開看這一類有哪些課。 */
+function Sage({ shape, code, label, value, required, delta, open, onToggle }: {
+  shape: 'top' | 'left' | 'right'
+  code: string
+  label: string
+  value: number
+  required?: number
+  delta?: number
+  open?: boolean
+  onToggle?(): void
+}) {
+  const gap = required !== undefined && required > 0 ? Math.max(0, required - value) : 0
+  const Wrapper = onToggle ? 'button' : 'div'
+  return (
+    <Wrapper
+      className={`sage sage-${shape}${gap > 0 ? ' short' : ''}${onToggle ? ' clickable' : ''}${open ? ' open' : ''}`}
+      {...(onToggle ? { type: 'button' as const, onClick: onToggle, 'aria-expanded': !!open } : {})}
+    >
+      <span className="sage-in">
+        <span className="sage-code">{code}</span>
+        <span className="sage-label">
+          {label}
+          {onToggle && <span className="sage-caret" aria-hidden="true">{open ? '▾' : '▸'}</span>}
+        </span>
+        <span className="sage-value">
+          <strong>{value}</strong>
+          {required !== undefined && required > 0 && <span className="of">／ {required}</span>}
+          <Delta value={delta} />
+        </span>
+        {required !== undefined && required > 0 && (
+          <span className={gap > 0 ? 'sage-state' : 'sage-state ok'}>{gap > 0 ? `差 ${gap}` : '達標'}</span>
+        )}
+      </span>
+    </Wrapper>
+  )
+}
+
+/** 技術讀數：規定是哪一年的、資料什麼時候抓的，學生要能看出自己看的是哪一版。 */
+function Readout({ program, mode }: { program: Program; mode: string }) {
+  const s = program.source
+  const req = program.requirements
+  return (
+    <div className="readout">
+      {s?.deptCode && <div><i>DEPT</i>{s.deptCode} {program.name}</div>}
+      {/* TOTAL 不能掛在 YEAR 那行：沒有 year 的學程就看不到畢業總學分 */}
+      {s?.year && <div><i>YEAR</i>{s.year}</div>}
+      {req.total !== undefined && <div><i>TOTAL</i>{req.total}CR</div>}
+      {s?.fetchedAt && <div><i>FETCHED</i>{s.fetchedAt.slice(0, 10)}</div>}
+      <div><i>MODE</i>{mode}</div>
+    </div>
+  )
+}
+
+/** 各系指定的通識領域不一樣，原本只藏在滑鼠提示裡，手機看不到。 */
+function DomainRow({ genEd, gap }: { genEd: NonNullable<Evaluation['genEd']>; gap: number }) {
+  const covered = new Set(genEd.covered)
+  return (
+    <div className="domains">
+      <div className="domains-head">
+        <b>指定通識領域</b>
+        <span>
+          須修 {genEd.designated.length} 個領域中的 {genEd.need} 個，已修 {genEd.covered.length} 個
+          {gap > 0 && <em>還差 {gap} 個</em>}
+        </span>
+      </div>
+      <div className="domain-chips">
+        {genEd.designated.map((d) => (
+          <span key={d} className={covered.has(d) ? 'domain on' : 'domain'}>
+            <b>{d}</b>
+            {covered.has(d) && <i aria-hidden="true">✓</i>}
+          </span>
+        ))}
+      </div>
+      {/* 這兩條原本藏在滑鼠提示裡，手機看不到；國際學生會被「還差 N 個」誤導。
+          need 已由 engine 依大一國文學分算成 2 或 3，這裡只說明，不要再自己推算。 */}
+      <p className="domain-note">
+        需要 {genEd.need} 個是因為{genEd.need === 2 ? '大一國文已修 6 學分' : '大一國文未修滿 6 學分'}。
+        國際學生不受指定領域限制。
+      </p>
+    </div>
+  )
+}
+
+function Segments({ value, total }: { value: number; total: number }) {
+  const n = 24
+  const on = total > 0 ? Math.round(Math.min(1, value / total) * n) : 0
+  return (
+    <span className="seg" aria-hidden="true">
+      {Array.from({ length: n }, (_, i) => <i key={i} className={i < on ? 'on' : undefined} />)}
+    </span>
+  )
+}
+
 /** 一個學程的完整進度，儀表板與試算共用。 */
-export function ProgramProgress({ program, result, baseline, courses }: {
+export function ProgramProgress({ program, result, baseline, courses, mode }: {
   program: Program
   result: Evaluation
   baseline?: Evaluation
   /** 有給課程時，方塊可以點開看哪些課被歸到那一類 */
   courses?: Course[]
+  /** 這份數字是怎麼算出來的（有沒有含課表、含試算）。元件自己猜會說謊，由呼叫端給。 */
+  mode?: string
 }) {
   const [openTile, setOpenTile] = useState<string | null>(null)
   const breakdown = (label: string, categories: Category[]) => courses && {
@@ -178,20 +273,142 @@ export function ProgramProgress({ program, result, baseline, courses }: {
   // 停修、不及格、服務學習、全年課只修半年等被排除的課，讓使用者也能確認
   const excluded = (courses ?? []).filter((c) =>
     c.assignments.some((a) => a.programId === program.id && a.category === '不計入')).length
-  const gaps = [
-    { label: '系訂必修', gap: result.gaps.major },
-    ...(isMain ? [
-      { label: '系內選修', gap: result.gaps.electiveInMajor },
-      { label: '選修', gap: result.gaps.elective },
-      { label: '共同＋通識', gap: result.gaps.common },
-      { label: '體育', gap: result.pe.gap },
-    ] : []),
-  ].filter((g) => g.gap > 0)
+  // 主修走 MAGI 版面、不經過這裡，所以只留學程用得到的項目
+  const gaps = [{ label: '系訂必修', gap: result.gaps.major }].filter((g) => g.gap > 0)
   // 各類別的缺口在下方每個方塊都會標，這裡只放沒有專屬方塊的規定（模組、指定領域）
   const chips = [
     ...(program.kind === '學程' ? gaps.map((g) => `${g.label} −${g.gap}`) : []),
     ...unmetGroups.map((name) => `${name}未達標`),
   ]
+
+  // 主修走 MAGI 版面：三個主要門檻擺成三角，中間放判定。
+  if (isMain) {
+    const hasTotal = req.total !== undefined && req.total > 0
+    const pct = hasTotal ? Math.min(100, Math.round((result.totalCounted / req.total!) * 100)) : null
+    // 體育與系內選修不在 gaps.groups 裡，只看總學分會讓體育還沒修完的人看到大大的「達成」
+    // 院學士的模組規定（院基礎必修、院總整課程…）原本整個沒顯示。
+    // 通識指定領域不放這裡，下面 DomainRow 已經講得更清楚。
+    const moduleGaps = result.gaps.groups.filter((g) => !(subjects && g.startsWith('學程科目')))
+    const otherGaps = result.pe.gap + result.gaps.electiveInMajor + result.gaps.major + result.gaps.elective + result.gaps.common
+    const done = remaining === 0 && unmetGroups.length === 0 && otherGaps === 0 && !program.unverifiedSubjects
+    return (
+      <div className="magi">
+        <div className="magi-head">
+          <Readout program={program} mode={mode ?? '只算已修'} />
+          <div className={done ? 'verdict ok' : 'verdict'}>
+            <span className="verdict-label">判定</span>
+            <strong>{done ? '達成' : remaining !== undefined && remaining > 0 ? '未達' : '保留'}</strong>
+            <span className="verdict-note">
+              {remaining === undefined ? '尚未填畢業總學分'
+                : remaining > 0 ? `還差 ${remaining} 學分`
+                : otherGaps > 0 ? '學分夠了，但還有分項沒達到'
+                : unmetGroups.length > 0 ? '學分夠了，還有規定沒達到'
+                : program.unverifiedSubjects
+                  ? <>學分夠了，科目未驗證<Info text={program.unverifiedSubjects} /></>
+                  : <>依本工具計算已達標<Info text="這是依公告規定試算的結果，不是畢業資格審查。實際是否通過以系辦與教務處審查為準。" /></>}
+            </span>
+          </div>
+        </div>
+
+        <div className="magi-body">
+          <Sage
+            shape="top" code="ITEM・01" label="系訂必修"
+            value={result.counted.major} required={req.major}
+            delta={d((e) => e.counted.major)} {...breakdown('系訂必修', ['系訂必修'])}
+          />
+          <Sage
+            shape="left" code="ITEM・02" label="選修合計"
+            value={result.counted.elective} required={req.elective}
+            delta={d((e) => e.counted.elective)} {...breakdown('選修合計', ['限本系選修', '一般選修'])}
+          />
+          <Sage
+            shape="right" code="ITEM・03" label="共同＋通識"
+            value={result.counted.common} required={req.common}
+            delta={d((e) => e.counted.common)}
+            {...breakdown('共同＋通識', ['國文', '外文', '通識'])}
+          />
+          <div className="core">
+            <span className="core-pct">{pct === null ? '—' : `${pct}%`}</span>
+            <span className="core-sub">COMPLETE</span>
+          </div>
+          <i className="wire v" aria-hidden="true" />
+          <i className="wire l" aria-hidden="true" />
+          <i className="wire r" aria-hidden="true" />
+        </div>
+
+        <ul className="magi-notes">
+          <li>共同＋通識為國文、外文、通識合計。國文最多 6、通識最多 15、兩者合計最多 18。</li>
+          <li>溝通表達與職涯發展課程至多充抵通識 6 學分，超出的計入選修。</li>
+          <li>線上課程至多採計 6 學分；成績不計入 GPA，畢業學系開授者不得計通識。</li>
+          {/* 沒有系內選修門檻的系不要印「至少 0 學分」 */}
+          {(req.electiveInMajor ?? 0) > 0 && (
+            <li>選修中至少 {req.electiveInMajor} 學分須為本系（含研究所）開的課。</li>
+          )}
+          <li>體育為必修，但不計入畢業總學分。</li>
+        </ul>
+
+        {moduleGaps.length > 0 && (
+          <div className="gap-chips">
+            {moduleGaps.map((text) => <span key={text} className="gap-chip">{text}未達標</span>)}
+          </div>
+        )}
+
+        <div className="minors">
+          <StatTile
+            tone="in" label="系內選修"
+            value={result.counted.electiveInMajor} required={req.electiveInMajor}
+            delta={d((e) => e.counted.electiveInMajor)}
+            info="選修中至少要有這麼多學分是本系（含研究所）開的課"
+            {...breakdown('系內選修', ['限本系選修'])}
+          />
+          <StatTile
+            tone="out" label="系外選修"
+            value={result.counted.electiveOutside}
+            delta={d((e) => e.counted.electiveOutside)}
+            info={`${outsideCap !== undefined ? `最多採計 ${outsideCap} 學分。` : ''}含必修抵免餘數與外文超修`}
+            {...breakdown('系外選修', ['一般選修'])}
+          />
+          <StatTile
+            tone="pe" label="體育"
+            value={result.pe.taken} required={req.pe}
+            delta={d((e) => e.pe.taken)}
+            info="必修但不計入畢業總學分"
+            {...breakdown('體育', ['體育'])}
+          />
+        </div>
+
+        {panel('系訂必修', ['系訂必修'])}
+        {panel('選修合計', ['限本系選修', '一般選修'])}
+        {panel('共同＋通識', ['國文', '外文', '通識'])}
+        {panel('系內選修', ['限本系選修'])}
+        {panel('系外選修', ['一般選修'])}
+        {panel('體育', ['體育'])}
+
+        {result.genEd && <DomainRow genEd={result.genEd} gap={genEdGap} />}
+
+        <div className="statusbar">
+          <span className="sb-label">
+            畢業學分
+            {lost > 0 && <Info text={`實修 ${result.totalTaken} 學分，其中 ${lost} 學分因超修上限不計入`} />}
+          </span>
+          <Segments value={result.totalCounted} total={req.total ?? 0} />
+          <span className="sb-num">
+            {result.totalCounted}<i>／{req.total ?? '—'}</i>
+            <Delta value={d((e) => e.totalCounted)} />
+          </span>
+        </div>
+
+        {excluded > 0 && (
+          <button className="link small" onClick={() => setOpenTile((x) => (x === '不計入' ? null : '不計入'))}>
+            {openTile === '不計入' ? '收起' : `查看不計入的 ${excluded} 門課`}
+          </button>
+        )}
+        {panel('不計入', ['不計入'])}
+        <Provenance program={program} />
+      </div>
+    )
+  }
+
 
   // 有分項方塊時，桌機把概覽與分項並排，不讓右側留一大片空白
   const hasTiles = program.kind !== '學程'
@@ -232,7 +449,7 @@ export function ProgramProgress({ program, result, baseline, courses }: {
       </div>
       </div>
 
-      {!hasTiles ? null : !isMain ? (
+      {!hasTiles ? null : (
         <div className="progress-detail">
         <div className="tiles">
           {req.major !== undefined && (
@@ -254,64 +471,6 @@ export function ProgramProgress({ program, result, baseline, courses }: {
         {panel('系訂必修', ['系訂必修'])}
         {panel('選修課程', ['限本系選修'])}
         </div>
-      ) : (
-      <div className="progress-detail">
-      <div className="tiles">
-        <StatTile
-          tone="major" label="系訂必修" value={result.counted.major} required={req.major}
-          delta={d((e) => e.counted.major)} {...breakdown('系訂必修', ['系訂必修'])}
-        />
-        <StatTile
-          tone="elective" label="選修合計" value={result.counted.elective} required={req.elective}
-          delta={d((e) => e.counted.elective)} {...breakdown('選修合計', ['限本系選修', '一般選修'])}
-        />
-        <StatTile
-          tone="in" label="系內選修"
-          value={result.counted.electiveInMajor} required={req.electiveInMajor}
-          delta={d((e) => e.counted.electiveInMajor)}
-          info="選修中至少要有這麼多學分是本系（含研究所）開的課"
-          {...breakdown('系內選修', ['限本系選修'])}
-        />
-        <StatTile
-          tone="out" label="系外選修"
-          value={result.counted.electiveOutside}
-          delta={d((e) => e.counted.electiveOutside)}
-          info={`${outsideCap !== undefined ? `最多採計 ${outsideCap} 學分。` : ''}含必修抵免餘數與外文超修`}
-          {...breakdown('系外選修', ['一般選修'])}
-        />
-        <StatTile
-          tone="common" label="共同＋通識"
-          value={result.counted.common} required={req.common}
-          delta={d((e) => e.counted.common)}
-          info={[
-            '國文、外文、通識合計。國文最多 6、通識最多 15、兩者合計最多 18',
-            result.genEd && `通識須修系上指定領域 ${result.genEd.designated.join('、')} 中的 ${result.genEd.need} 個（大一國文 6 學分者 2 個），目前已修 ${result.genEd.covered.length ? result.genEd.covered.join('、') : '0 個'}。國際學生不受指定領域限制`,
-            '溝通表達與職涯發展課程（原基本能力課程）依課程網 108–115 學年開課清單辨認，至多充抵通識 6 學分，超出的計入選修',
-            '線上課程學分採計至多 6 學分，超出的不採計；成績不計入 GPA，畢業學系開授者不得計通識',
-          ].filter(Boolean).join('。')}
-          {...breakdown('共同＋通識', ['國文', '外文', '通識'])}
-        />
-        <StatTile
-          tone="pe" label="體育"
-          value={result.pe.taken} required={req.pe}
-          delta={d((e) => e.pe.taken)}
-          info="必修但不計入畢業總學分"
-          {...breakdown('體育', ['體育'])}
-        />
-      </div>
-      {panel('系訂必修', ['系訂必修'])}
-      {panel('選修合計', ['限本系選修', '一般選修'])}
-      {panel('系內選修', ['限本系選修'])}
-      {panel('系外選修', ['一般選修'])}
-      {panel('共同＋通識', ['國文', '外文', '通識'])}
-      {panel('體育', ['體育'])}
-      {excluded > 0 && (
-        <button className="link small" onClick={() => setOpenTile((x) => (x === '不計入' ? null : '不計入'))}>
-          {openTile === '不計入' ? '收起' : `查看不計入的 ${excluded} 門課`}
-        </button>
-      )}
-      {panel('不計入', ['不計入'])}
-      </div>
       )}
     </div>
   )

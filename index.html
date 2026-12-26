@@ -6,6 +6,18 @@
     <meta name="description" content="貼上歷年成績，算出離畢業還差幾學分。資料只存在你的瀏覽器。" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
     <title>大學生學分計算表</title>
+    <script>
+      // 在畫面繪製前就定好主題，否則深色使用者會先閃一下淺色
+      try {
+        var t = localStorage.getItem('ntu-credit-calculator/theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
